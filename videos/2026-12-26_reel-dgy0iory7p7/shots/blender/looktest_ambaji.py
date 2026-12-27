@@ -171,17 +171,21 @@ def build_ambaji_temple(
     add_beveled_block("Sanctum_DoorLintel", (0.0, ty - 2.95, 5.45), (2.9, 0.55, 0.58), gold_mat, 0.03)
     add_beveled_block("Sanctum_DarkChamber", (0.0, ty - 2.65, 3.55), (2.05, 0.35, 3.45), dark_sanctum_mat, 0.01)
 
-    # Glowing engraved gold Shree Viso Yantra sacred shrine centerpiece & twin diya lamps inside sanctum
-    add_beveled_block("VisoYantra_Frame", (0.0, ty - 2.82, 3.65), (1.05, 0.14, 1.25), gold_mat, 0.02)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=0.38, depth=0.06, location=(0.0, ty - 2.88, 3.72), rotation=(math.radians(90), 0.0, 0.0))
+    # Glowing engraved gold Shree Viso Yantra with crisp dark bronze relief triangle & twin diya lamps
+    yantra_backing = pk.make_polyhaven_pbr("Yantra_DarkRelief", PROJ_DIR / "assets" / "polyhaven" / "sandstone_blocks_08", scale=1.0, tint=(0.14, 0.03, 0.02), tint_mix=0.92, rough_bias=0.1)
+    add_beveled_block("VisoYantra_Frame", (0.0, ty - 2.82, 3.65), (1.08, 0.14, 1.28), gold_mat, 0.02)
+    add_beveled_block("VisoYantra_DarkCore", (0.0, ty - 2.88, 3.65), (0.84, 0.06, 1.04), yantra_backing, 0.01)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=0.34, depth=0.08, location=(0.0, ty - 2.91, 3.70), rotation=(math.radians(90), 0.0, 0.0))
     pk.assign_mat(bpy.context.active_object, gold_mat)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=0.18, depth=0.09, location=(0.0, ty - 2.92, 3.66), rotation=(math.radians(90), 0.0, math.radians(180)))
+    pk.assign_mat(bpy.context.active_object, yantra_backing)
     for dx in (-0.65, 0.65):
         pk.build_lathe(f"Sanctum_DiyaStand_{dx}", [(0.16, 0.0), (0.05, 0.4), (0.20, 0.85), (0.12, 0.90)], (dx, ty - 3.12, 1.5), 14, gold_mat)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.07, location=(dx, ty - 3.12, 2.48))
         pk.assign_mat(bpy.context.active_object, glow_mat)
 
     s_light = bpy.data.lights.new("SanctumWarmGlow", type="POINT")
-    s_light.energy = 1400.0
+    s_light.energy = 850.0
     s_light.color = (1.0, 0.54, 0.14)
     s_light.shadow_soft_size = 0.45
     s_obj = bpy.data.objects.new("SanctumWarmGlow", s_light)

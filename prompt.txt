@@ -1,0 +1,33 @@
+Kaise use karein
+Claude kholo aur pehle base prompt paste karo. Scene ban jaane do.
+Phir neeche ke 12 prompts ek-ek karke paste karo. Har prompt ke baad result dekho.
+Kuch toot jaaye to likho: Fix this without changing anything else.
+Result har baar thoda alag aayega, reel jaisa bilkul same nahi. Apni location, gaadi aur mausam badal kar bhi try karo.
+Base prompt
+Build a snow rally scene in three.js. Chase camera behind a boxy 4x4 on a mountain road in Kashmir, with snow banks, deodar trees, wooden huts and snow peaks. Use plain flat materials and one simple light. Make every technique I ask for next a switch I can turn on and off.
+12 prompts
+Prompt 1: Procedural noise
+Use layered noise to shape the snow, plough up lumpy banks along the road and vary the snow colour. Use the same noise to put patches of snow on the car and the trees.
+Prompt 2: Normal maps
+Press a tyre-tread pattern into the snow along each car's path with a normal map. Add fine grain to the rest of the snow so low light catches it.
+Prompt 3: Roughness map
+Set roughness by material: ice about 0.2, loose snow 0.9, rubber 0.95. Only the icy patches should catch the sky.
+Prompt 4: Ambient occlusion
+Darken the places where things touch: under the car, at the base of each tree and inside the tyre tracks. Keep it soft and blue-grey, never black.
+Prompt 5: HDRI sky
+Light the whole scene from an evening sky: low warm sun ahead, blue light from above, pink clouds. Use the same sky for reflections on paint and glass.
+Prompt 6: Soft shadows
+Cast long shadows from the trees and cars across the road. Make the edges softer the further a shadow falls from its object.
+Prompt 7: Planar reflection
+Add a frozen lake that works as a mirror. Render the scene from below the ice and blend it in, stronger at low viewing angles. Add white cracks and thin patches of snow.
+Prompt 8: Subsurface scattering
+Let sunlight pass through the thin tops of the snow banks so they glow warm pink from inside. Let the light wrap slightly past the shadow edge.
+Prompt 9: Particles
+Throw snow from every wheel: thousands of tiny grains plus a few soft puffs of mist. Give them gravity and air drag so they hang and fall.
+Prompt 10: Volumetric light
+Give the headlights visible beams in the cold air. Add haze that is thicker near the ground, and let tree shadows cut through the sunlight.
+Prompt 11: Motion blur
+Blur every pixel along the path it moved since the last frame. Keep the lead car sharp while the road and trees streak past.
+Prompt 12: Color grade
+Finish it like a film: warm highlights, blue shadows, a gentle contrast curve, light bloom, a soft vignette and fine grain.
+

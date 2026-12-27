@@ -288,8 +288,8 @@ def build_scene(mode: str, width: int, height: int, samples: int, fps: int, out_
         pk.assign_mat(orb, b_mat)
 
         bpy.ops.mesh.primitive_cone_add(
-            vertices=24, radius1=0.14 if is_hero else 0.10, radius2=0.42 if is_hero else 0.30, depth=6.2 if is_hero else 4.6,
-            location=(x, y, 0.54 + (3.1 if is_hero else 2.3)),
+            vertices=24, radius1=0.14 if is_hero else 0.10, radius2=0.38 if is_hero else 0.28, depth=4.6 if is_hero else 3.6,
+            location=(x, y, 0.54 + (2.3 if is_hero else 1.8)),
         )
         beam = bpy.context.active_object
         pk.shade_smooth(beam)
