@@ -5,16 +5,16 @@
   "fps": 12,
   "shots": [
     {
-      "id": "07_ambaji",
-      "seconds": 8.112,
-      "frames": 97,
-      "elapsed_sec": 688.05,
-      "sec_per_frame": 7.09,
-      "estimated_shot_sec": 688.1
+      "id": "08_cta",
+      "seconds": 4.193,
+      "frames": 50,
+      "elapsed_sec": 275.06,
+      "sec_per_frame": 5.5,
+      "estimated_shot_sec": 275.1
     }
   ],
-  "total_frames": 97,
-  "total_elapsed_sec": 688.05,
-  "estimated_full_render_sec": 688.1,
-  "estimated_full_render_min": 11.47
+  "total_frames": 50,
+  "total_elapsed_sec": 275.06,
+  "estimated_full_render_sec": 275.1,
+  "estimated_full_render_min": 4.58
 }

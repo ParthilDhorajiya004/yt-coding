@@ -1,0 +1,16 @@
+{
+  "mode": "preview",
+  "width": 540,
+  "height": 960,
+  "samples": 10,
+  "fps": 12,
+  "shots": [
+    {
+      "id": "08_cta",
+      "frames": 50,
+      "duration_sec": 4.193,
+      "wall_sec": 280.8
+    }
+  ],
+  "total_wall_min": 4.68
+}
