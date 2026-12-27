@@ -1,0 +1,13 @@
+{
+  "name": "yt-coding-recipes",
+  "private": true,
+  "description": "Browser render recipes (Three.js / GSAP). Run `npm install` here once.",
+  "dependencies": {
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/montserrat": "^6.0.1",
+    "@fontsource/noto-sans-devanagari": "^6.0.0",
+    "@fontsource/noto-sans-gujarati": "^6.0.0",
+    "gsap": "^3.12.7",
+    "three": "0.170.0"
+  }
+}

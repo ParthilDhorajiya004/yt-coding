@@ -1,0 +1,7 @@
+# Core director (analyze / classify / decide / retime / assemble / qa)
+numpy>=1.26
+pillow>=10
+imageio-ffmpeg>=0.5   # bundled ffmpeg fallback if FFmpeg is not on PATH
+yt-dlp>=2025.1.1      # download reference reels
+playwright>=1.45      # browser recipes; then: python -m playwright install chromium
+# Depth for diorama_shot: see recipes/diorama_shot/requirements.txt

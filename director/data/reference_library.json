@@ -1,0 +1,509 @@
+{
+ "note": "12 reference reels measured with director/analyze.py on 2026-12-27. Labels assigned by frame-by-frame visual review (contact sheets + frame strips). Likes are a snapshot at download time; accounts differ in size, so like counts are indicative only.",
+ "reels": [
+  {
+   "id": "Da4TqUhjCnF",
+   "label": "realistic_diorama",
+   "url": "https://www.instagram.com/p/Da4TqUhjCnF/",
+   "account": "prachin_bharat06",
+   "likes": 357931,
+   "duration": 72.79,
+   "caption": "पद्मनाभस्वामी मंदिर — 12,000 पत्थर नेपाल से क्यों लाए? 🔥#padmanabhaswamytemple #kerala🌴 #indianhistory #ancientindia #shortshorts #viralreel #trendingvideo #amazingfacts #hiddenhistory #templehistory ",
+   "pacing": {
+    "cut_count": 10,
+    "shot_median_sec": 6.33,
+    "cuts_per_10s": 1.37
+   },
+   "colour": {
+    "brightness": 0.347,
+    "saturation": 0.23,
+    "white_ratio": 0.008,
+    "dark_ratio": 0.323,
+    "colourfulness": 0.1,
+    "warm_ratio": 0.22,
+    "cool_ratio": 0.059,
+    "contrast": 0.202
+   },
+   "motion": {
+    "motion_mean": 0.1064,
+    "motion_p90": 0.1675,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 3.0,
+    "cuts_in_first_3s": 1,
+    "hook_brightness": 0.573,
+    "hook_saturation": 0.137,
+    "hook_colourfulness": 0.114,
+    "hook_motion": 0.1358
+   },
+   "audio": {
+    "integrated_lufs": -14.3,
+    "loudness_range_lu": 4.3,
+    "true_peak_dbfs": -0.2
+   }
+  },
+  {
+   "id": "DbdstJuDCYf",
+   "label": "clay_diorama",
+   "url": "https://www.instagram.com/p/DbdstJuDCYf/",
+   "account": "prachin_bharat06",
+   "likes": 273526,
+   "duration": 100.22,
+   "caption": "केदारनाथ का सबसे बड़ा रहस्य! 😱\n#kedarnathdham #mahadev❤️ #omnamahshivay #mystery #facts💯 #indianhistory #shortshorts #lordshiva #viralshorts",
+   "pacing": {
+    "cut_count": 21,
+    "shot_median_sec": 3.48,
+    "cuts_per_10s": 2.1
+   },
+   "colour": {
+    "brightness": 0.571,
+    "saturation": 0.103,
+    "white_ratio": 0.116,
+    "dark_ratio": 0.058,
+    "colourfulness": 0.066,
+    "warm_ratio": 0.069,
+    "cool_ratio": 0.107,
+    "contrast": 0.196
+   },
+   "motion": {
+    "motion_mean": 0.0913,
+    "motion_p90": 0.156,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 1.667,
+    "cuts_in_first_3s": 1,
+    "hook_brightness": 0.6,
+    "hook_saturation": 0.109,
+    "hook_colourfulness": 0.07,
+    "hook_motion": 0.1204
+   },
+   "audio": {
+    "integrated_lufs": -14.1,
+    "loudness_range_lu": 2.5,
+    "true_peak_dbfs": -0.9
+   }
+  },
+  {
+   "id": "DfCqOPzsyTt",
+   "label": "map_infographic",
+   "url": "https://www.instagram.com/p/DfCqOPzsyTt/",
+   "account": "infoclipps",
+   "likes": 154626,
+   "duration": 72.21,
+   "caption": "Geography of Gujarat ❤️\n\nFrom North Gujarat to Kutch, explore Gujarat’s 5 regions, all 34 districts, and what makes each region special! 🗺️\n\nWhich district are you watching from? Comment below!\n.\n.\n#g",
+   "pacing": {
+    "cut_count": 0,
+    "shot_median_sec": 72.21,
+    "cuts_per_10s": 0.0
+   },
+   "colour": {
+    "brightness": 0.319,
+    "saturation": 0.451,
+    "white_ratio": 0.01,
+    "dark_ratio": 0.416,
+    "colourfulness": 0.27,
+    "warm_ratio": 0.181,
+    "cool_ratio": 0.22,
+    "contrast": 0.222
+   },
+   "motion": {
+    "motion_mean": 0.0499,
+    "motion_p90": 0.0756,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": null,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.354,
+    "hook_saturation": 0.406,
+    "hook_colourfulness": 0.212,
+    "hook_motion": 0.1142
+   },
+   "audio": {
+    "integrated_lufs": -14.1,
+    "loudness_range_lu": 1.2,
+    "true_peak_dbfs": -4.0
+   }
+  },
+  {
+   "id": "Dfa852ThQYN",
+   "label": "clay_diorama",
+   "url": "https://www.instagram.com/p/Dfa852ThQYN/",
+   "account": "ansunifacts49",
+   "likes": 106378,
+   "duration": 180.03,
+   "caption": "🚩 हनुमान जी के चरणों में स्त्री रूप में कौन हैं शनिदेव? गुजरात के सारंगपुर मंदिर का रहस्य!\n\n#sarangpurhanumantemple #kashtbhanjandev #ʜᴀɴᴜᴍᴀɴᴊɪ #shanidev #gujarattemples #hanumantemple #sarangpur #san",
+   "pacing": {
+    "cut_count": 5,
+    "shot_median_sec": 9.23,
+    "cuts_per_10s": 0.28
+   },
+   "colour": {
+    "brightness": 0.577,
+    "saturation": 0.362,
+    "white_ratio": 0.101,
+    "dark_ratio": 0.085,
+    "colourfulness": 0.221,
+    "warm_ratio": 0.635,
+    "cool_ratio": 0.025,
+    "contrast": 0.229
+   },
+   "motion": {
+    "motion_mean": 0.0952,
+    "motion_p90": 0.15,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 17.985,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.596,
+    "hook_saturation": 0.336,
+    "hook_colourfulness": 0.174,
+    "hook_motion": 0.1646
+   },
+   "audio": {
+    "integrated_lufs": -14.1,
+    "loudness_range_lu": 1.6,
+    "true_peak_dbfs": -0.8
+   }
+  },
+  {
+   "id": "Dfn_M5JjkSO",
+   "label": "stylized_3d_story",
+   "url": "https://www.instagram.com/p/Dfn_M5JjkSO/",
+   "account": "ankuruncovers",
+   "likes": 392911,
+   "duration": 43.88,
+   "caption": "Is kile ko jeetna itna mushkil kyon tha? 🏰 Daulatabad (Devagiri): deewar ke andar deewar, lohe ke kaante, chattan mein kati khai, aur upar jaane ka ek hi raasta, ek andheri surang jismein aag jalaai j",
+   "pacing": {
+    "cut_count": 2,
+    "shot_median_sec": 8.71,
+    "cuts_per_10s": 0.46
+   },
+   "colour": {
+    "brightness": 0.428,
+    "saturation": 0.394,
+    "white_ratio": 0.022,
+    "dark_ratio": 0.16,
+    "colourfulness": 0.166,
+    "warm_ratio": 0.666,
+    "cool_ratio": 0.115,
+    "contrast": 0.21
+   },
+   "motion": {
+    "motion_mean": 0.0978,
+    "motion_p90": 0.1679,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 32.3,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.497,
+    "hook_saturation": 0.466,
+    "hook_colourfulness": 0.219,
+    "hook_motion": 0.0765
+   },
+   "audio": {
+    "integrated_lufs": -14.1,
+    "loudness_range_lu": 1.7,
+    "true_peak_dbfs": -0.2
+   }
+  },
+  {
+   "id": "DgzrXfOu-Ug",
+   "label": "engineering_cutaway",
+   "url": "https://www.instagram.com/p/DgzrXfOu-Ug/",
+   "account": "learnwithdev.hq",
+   "likes": 107653,
+   "duration": 97.61,
+   "caption": "Narmada nadi ke beech 182 meter oonchi moorti, Statue of Liberty se kareeb doguni, aur wo bhi sirf do pairon par. Phir bhi tez toofan mein ye girti kyon nahin? 🗽🌪️\n\nIs reel mein dekho:\n- dono pairon k",
+   "pacing": {
+    "cut_count": 2,
+    "shot_median_sec": 29.11,
+    "cuts_per_10s": 0.2
+   },
+   "colour": {
+    "brightness": 0.293,
+    "saturation": 0.264,
+    "white_ratio": 0.002,
+    "dark_ratio": 0.361,
+    "colourfulness": 0.099,
+    "warm_ratio": 0.09,
+    "cool_ratio": 0.352,
+    "contrast": 0.159
+   },
+   "motion": {
+    "motion_mean": 0.0674,
+    "motion_p90": 0.1291,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 9.1,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.383,
+    "hook_saturation": 0.23,
+    "hook_colourfulness": 0.084,
+    "hook_motion": 0.0571
+   },
+   "audio": {
+    "integrated_lufs": -14.1,
+    "loudness_range_lu": 1.4,
+    "true_peak_dbfs": -2.5
+   }
+  },
+  {
+   "id": "DhHQpgKBcqv",
+   "label": "stylized_3d_story",
+   "url": "https://www.instagram.com/p/DhHQpgKBcqv/",
+   "account": "ankuruncovers",
+   "likes": 127314,
+   "duration": 43.82,
+   "caption": "Shiv Ke Dham 3D | Panch Kedar series 🔱\nPanch Kedar mein sirf ek mandir saal bhar khula rehta hai. Kyon?\n\nKedarnath, Tungnath, Rudranath aur Madhyamaheshwar ke kapat sardiyon mein band ho jaate hain. K",
+   "pacing": {
+    "cut_count": 8,
+    "shot_median_sec": 4.17,
+    "cuts_per_10s": 1.83
+   },
+   "colour": {
+    "brightness": 0.493,
+    "saturation": 0.401,
+    "white_ratio": 0.028,
+    "dark_ratio": 0.098,
+    "colourfulness": 0.229,
+    "warm_ratio": 0.22,
+    "cool_ratio": 0.469,
+    "contrast": 0.227
+   },
+   "motion": {
+    "motion_mean": 0.1568,
+    "motion_p90": 0.236,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 5.433,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.61,
+    "hook_saturation": 0.3,
+    "hook_colourfulness": 0.194,
+    "hook_motion": 0.1661
+   },
+   "audio": {
+    "integrated_lufs": -14.2,
+    "loudness_range_lu": 1.9,
+    "true_peak_dbfs": -0.3
+   }
+  },
+  {
+   "id": "DhIw2PVR-F4",
+   "label": "realistic_diorama",
+   "url": "https://www.instagram.com/p/DhIw2PVR-F4/",
+   "account": "factsprofezzor",
+   "likes": 35861,
+   "duration": 96.15,
+   "caption": "Jatayu Earth Center 200 Ft Bird Statue With Secret 5 Floor Museum! 🔥🦅\n#JatayuEarthCenter #Ramayana #MegaEngineering #KeralaHistory #IndianHistory",
+   "pacing": {
+    "cut_count": 39,
+    "shot_median_sec": 1.87,
+    "cuts_per_10s": 4.06
+   },
+   "colour": {
+    "brightness": 0.536,
+    "saturation": 0.255,
+    "white_ratio": 0.142,
+    "dark_ratio": 0.162,
+    "colourfulness": 0.153,
+    "warm_ratio": 0.378,
+    "cool_ratio": 0.151,
+    "contrast": 0.277
+   },
+   "motion": {
+    "motion_mean": 0.179,
+    "motion_p90": 0.2553,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 7.4,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.587,
+    "hook_saturation": 0.24,
+    "hook_colourfulness": 0.159,
+    "hook_motion": 0.1985
+   },
+   "audio": {
+    "integrated_lufs": -14.2,
+    "loudness_range_lu": 1.5,
+    "true_peak_dbfs": -0.3
+   }
+  },
+  {
+   "id": "DhQLgc9QO34",
+   "label": "clay_diorama",
+   "url": "https://www.instagram.com/p/DhQLgc9QO34/",
+   "account": "india_adbhut",
+   "likes": 4936,
+   "duration": 154.39,
+   "caption": "सोमनाथ मंदिर के बाण स्तंभ से अंटार्कटिका तक की सीधी रेखा का असली सच और नींव के नीचे दफ़न 1,000 साल का इतिहास! 🔱 क्या आप यह जानते थे? #SomnathTemple #BaanStambh #SomnathJyotirlinga #IndianHistory #Anci",
+   "pacing": {
+    "cut_count": 12,
+    "shot_median_sec": 10.33,
+    "cuts_per_10s": 0.78
+   },
+   "colour": {
+    "brightness": 0.721,
+    "saturation": 0.144,
+    "white_ratio": 0.444,
+    "dark_ratio": 0.022,
+    "colourfulness": 0.116,
+    "warm_ratio": 0.267,
+    "cool_ratio": 0.094,
+    "contrast": 0.189
+   },
+   "motion": {
+    "motion_mean": 0.0577,
+    "motion_p90": 0.112,
+    "static_ratio": 0.017
+   },
+   "hook": {
+    "first_cut_sec": 5.733,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.819,
+    "hook_saturation": 0.096,
+    "hook_colourfulness": 0.101,
+    "hook_motion": 0.0323
+   },
+   "audio": {
+    "integrated_lufs": -14.2,
+    "loudness_range_lu": 2.3,
+    "true_peak_dbfs": -1.9
+   }
+  },
+  {
+   "id": "DhVNUljq6wY",
+   "label": "clay_diorama",
+   "url": "https://www.instagram.com/p/DhVNUljq6wY/",
+   "account": "india_adbhut",
+   "likes": 32809,
+   "duration": 155.76,
+   "caption": "प्रयागराज में गंगा और यमुना का पानी 200 मीटर तक आपस में क्यों नहीं मिलता? और ज़मीन के नीचे हेलिकॉप्टर स्कैन में मिली 200 KM लंबी प्राचीन नदी का क्या है सच! 🌊🇮🇳\n\n#PrayagrajSangam #TriveniSangam #Sarasw",
+   "pacing": {
+    "cut_count": 16,
+    "shot_median_sec": 8.77,
+    "cuts_per_10s": 1.03
+   },
+   "colour": {
+    "brightness": 0.668,
+    "saturation": 0.163,
+    "white_ratio": 0.337,
+    "dark_ratio": 0.029,
+    "colourfulness": 0.116,
+    "warm_ratio": 0.176,
+    "cool_ratio": 0.213,
+    "contrast": 0.215
+   },
+   "motion": {
+    "motion_mean": 0.0598,
+    "motion_p90": 0.1204,
+    "static_ratio": 0.031
+   },
+   "hook": {
+    "first_cut_sec": 8.733,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.642,
+    "hook_saturation": 0.217,
+    "hook_colourfulness": 0.137,
+    "hook_motion": 0.0601
+   },
+   "audio": {
+    "integrated_lufs": -14.2,
+    "loudness_range_lu": 3.1,
+    "true_peak_dbfs": -2.3
+   }
+  },
+  {
+   "id": "DhaUezoyWb4",
+   "label": "stylized_3d_story",
+   "url": "https://www.instagram.com/p/DhaUezoyWb4/",
+   "account": "pravin.tidame_",
+   "likes": 330883,
+   "duration": 110.25,
+   "caption": "Kailash Temple: The Missing Wonder of India",
+   "pacing": {
+    "cut_count": 55,
+    "shot_median_sec": 1.64,
+    "cuts_per_10s": 4.99
+   },
+   "colour": {
+    "brightness": 0.438,
+    "saturation": 0.434,
+    "white_ratio": 0.004,
+    "dark_ratio": 0.196,
+    "colourfulness": 0.245,
+    "warm_ratio": 0.485,
+    "cool_ratio": 0.206,
+    "contrast": 0.227
+   },
+   "motion": {
+    "motion_mean": 0.0998,
+    "motion_p90": 0.1773,
+    "static_ratio": 0.0
+   },
+   "hook": {
+    "first_cut_sec": 0.601,
+    "cuts_in_first_3s": 2,
+    "hook_brightness": 0.42,
+    "hook_saturation": 0.391,
+    "hook_colourfulness": 0.253,
+    "hook_motion": 0.1433
+   },
+   "audio": {
+    "integrated_lufs": -14.1,
+    "loudness_range_lu": 2.4,
+    "true_peak_dbfs": -1.2
+   }
+  },
+  {
+   "id": "DhaW7AGJA4m",
+   "label": "clay_diorama",
+   "url": "https://www.instagram.com/p/DhaW7AGJA4m/",
+   "account": "india_adbhut",
+   "likes": 472,
+   "duration": 153.71,
+   "caption": "156 एकड़ के इस मंदिर में 900 साल से रखा है संत रामानुजाचार्य का शरीर? 🤯 न पानी, न सड़न—सिर्फ केसर और कपूर का रहस्य! 🚩 #SrirangamTemple #Ramanujacharya #RanganathaswamyTemple #IndianHistory #TempleMyst",
+   "pacing": {
+    "cut_count": 17,
+    "shot_median_sec": 9.32,
+    "cuts_per_10s": 1.11
+   },
+   "colour": {
+    "brightness": 0.645,
+    "saturation": 0.188,
+    "white_ratio": 0.305,
+    "dark_ratio": 0.057,
+    "colourfulness": 0.134,
+    "warm_ratio": 0.343,
+    "cool_ratio": 0.081,
+    "contrast": 0.244
+   },
+   "motion": {
+    "motion_mean": 0.0701,
+    "motion_p90": 0.1525,
+    "static_ratio": 0.017
+   },
+   "hook": {
+    "first_cut_sec": 9.533,
+    "cuts_in_first_3s": 0,
+    "hook_brightness": 0.716,
+    "hook_saturation": 0.149,
+    "hook_colourfulness": 0.126,
+    "hook_motion": 0.1087
+   },
+   "audio": {
+    "integrated_lufs": -14.2,
+    "loudness_range_lu": 2.5,
+    "true_peak_dbfs": -1.8
+   }
+  }
+ ]
+}

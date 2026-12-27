@@ -11,3 +11,11 @@ voices/wav/
 videos/*/.cache/
 videos/*/shots/_frames/
 
+# auto-director: large/derived media is not committed (keep scripts, JSON, prompts)
+recipes/node_modules/
+videos/*/reference/reference_source.*
+videos/*/output/
+videos/*/shots/*/*.mp4
+videos/*/shots/*/*.mov
+videos/*/shots/*/_frames/
+videos/*/audio/**/*.wav

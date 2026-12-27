@@ -1,21 +1,34 @@
-# yt-coding Workspace Rules (3D Video Director)
+# yt-coding Workspace Rules (Code-First Auto-Director)
 
-All code-driven videos live in isolated folders under `D:\rudy youtube\yt coding\videos\<YYYY-MM-DD_slug>\` (`scripts/new_video.ps1`).
+All videos live in isolated folders `videos/<YYYY-MM-DD_slug>/` (create with
+`python -m director new --slug ...`). Default workflow: **`.agents/skills/auto-director/SKILL.md`**.
 
-## MAIN RULE (Replaces Old Visual Rules)
-- **Reference videos and web images are ONLY for research and analysis.** Never place them on screen, trace their pixels, or use them as textures/backgrounds in the final video. **Build every scene yourself in Blender.**
-- Never use AI image/video generators, paid APIs, or paid services. Never copy reference footage, music, logo, script, or exact design.
-- **Allowed ready materials**: CC0 PBR textures, HDRI lighting, and basic props from **Poly Haven** (`scripts/fetch_polyhaven.py`), plus OpenStreetMap / GeoJSON geographic geometry.
+## MAIN RULE
+- **Motion, camera, text, captions and editing are always code**: Three.js (`recipes/map_shot`,
+  `recipes/diorama_shot`), Blender Python (`recipes/blender_hero`), HTML/GSAP overlays
+  (`recipes/hud_overlay`), FFmpeg (`director assemble`).
+- **AI is allowed only as a raw still image** for diorama beats: generated locally (e.g. FreeVideo
+  → Images), vertical 9:16, **no text/letters/logos inside it**. AI video generation is not used
+  for final shots (it morphs geometry and text). No paid APIs.
+- Reference videos and web images are **research only**: never put reference footage, frames,
+  logos, music or scripts into the video.
+- Allowed ready materials: Poly Haven CC0 HDRIs/textures/props (`scripts/fetch_polyhaven.py`),
+  OpenStreetMap / GeoJSON data, bundled open fonts.
 
-## 8-Step Workflow
-1. **ANALYZE**: Break reference into shots: camera, lens, lighting, colour, pacing, sound (`analyze_reference.py` + `study_reference.py`).
-2. **RESEARCH**: For each place/object, study several real views (strictly for visual reference). Record shape, proportions, materials, surroundings, time of day, and verified source URLs in `sources.md`.
-3. **PLAN (STOP)**: Show script, storyboard, camera path, and what will be modeled in Blender per shot in `plan.md`. Wait for user approval.
-4. **LOOK TEST (STOP)**: Model the hardest shot first, render one Cycles still, compare side-by-side against research notes, and wait for user approval of realism.
-5. **BUILD**: Accurate scale & architectural detail, PBR materials + surface wear/imperfections, Poly Haven HDRI + physical lighting, DOF, motion blur, atmosphere, smooth camera moves. Render with **Cycles**. Use OpenStreetMap/GeoJSON data for real layouts if helpful.
-6. **AUDIO**: Gujarati voice via local `ai4bharat/indic-parler-tts` (test **1 line** first; friendly, topic-matched delivery) + SFX + ducked music + readable Gujarati captions in **HyperFrames**.
-7. **PREVIEW**: Low-resolution preview first; fix weak shots (max 3 rounds). State estimated render time before starting final Cycles render.
-8. **DELIVER**: MP4, `.blend`/Blender Python & HyperFrames source files, research sources, Poly Haven licences, and what still looks unrealistic.
+## Decisions are made by code, with reasons
+- `python -m director decide` picks archetype, recipe, camera, overlays and durations per beat and
+  writes the reason for each into `plan/blueprint.json`. Do not hand-pick unless the user asks;
+  change the brief and re-run instead.
+- The viral pre-check (`director/data/viral_rules.json`, measured from 12 reference reels) must
+  pass before rendering; `director qa` must pass before delivery.
+- Picture length always equals voice length (`director retime` before render, enforced by
+  `director assemble`).
 
-## TOOLS Policy
-Check hardware/GPU/VRAM and installed skills/libraries/MCP servers (`Blender`, `blender-mcp`, `FFmpeg`, `HyperFrames`, TTS) with source and reason; install new components only after user approval.
+## STOP gates (only two)
+1. After `decide`: show the blueprint summary + script + sources; wait for approval
+   (skip if the user said "autopilot").
+2. Before a final render that will take longer than ~30 minutes: state the estimate.
+
+## Tools policy
+Run `python -m director check-env`. Install new components only after user approval, and say
+what each one is for.

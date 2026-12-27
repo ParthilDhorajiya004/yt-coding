@@ -1,0 +1,82 @@
+{
+  "note": "Rules derived from the 12 measured reference reels in reference_library.json (snapshot 2026-12-27) plus a few craft rules marked type=craft. 12 reels from different-sized accounts is a small, confounded sample: treat data rules as strong defaults, not laws. Re-run `python -m director library --rebuild` after adding more analysed references to refresh the numbers.",
+  "rules": [
+    {
+      "id": "duration_band",
+      "type": "data",
+      "check": {"metric": "duration_sec", "min": 40, "max": 110},
+      "why": "All 4 reels above 250k likes run 44-110 s. The 3 reels longer than 150 s are the 3 lowest-liked (472, 4.9k, 32.8k).",
+      "fix": "Cut weaker beats or merge facts until the voiceover lands between 40 and 110 s (sweet spot 45-75 s)."
+    },
+    {
+      "id": "hook_motion",
+      "type": "data",
+      "check": {"metric": "hook_motion", "min": 0.08},
+      "why": "Mean luminance change in the first 3 s: top-4 reels 0.077-0.143; the two weakest reels 0.032 and 0.060.",
+      "fix": "Open on a fast push_in/crane with strength >= 0.8, add a title pop and a scan_ring or arrow inside the first second."
+    },
+    {
+      "id": "first_change_3s",
+      "type": "data",
+      "check": {"metric": "first_visual_change_sec", "max": 3.0},
+      "why": "3 of the top 4 cut or transform within 3 s (0.6 s, 1.7 s, 3.0 s). The exception (Daulatabad) moves the camera continuously instead.",
+      "fix": "Cut to beat 2 by 3 s, or keep the camera moving hard through the hook."
+    },
+    {
+      "id": "loudness",
+      "type": "data",
+      "check": {"metric": "integrated_lufs", "min": -15.0, "max": -13.0},
+      "why": "All 12 references measure -14.1 to -14.3 LUFS integrated.",
+      "fix": "assemble normalises to -14 LUFS; check the music bed is not clipping."
+    },
+    {
+      "id": "shot_length_band",
+      "type": "data",
+      "check": {"metric": "shot_median_sec", "per_archetype": "beat_sec"},
+      "why": "Median shot length per archetype measured from references (see archetypes.json beat_sec).",
+      "fix": "Split long beats into two camera moves or merge very short ones."
+    },
+    {
+      "id": "number_on_screen_early",
+      "type": "data",
+      "check": {"metric": "first_number_overlay_sec", "max": 4.0},
+      "why": "Visual review: the high-performing explainers put a concrete number or superlative on screen in the hook (12,008 stones, 182 m, 1200 years ago, 2 lakh tons).",
+      "fix": "Put the most surprising number of the story into the hook beat as a counter or title."
+    },
+    {
+      "id": "question_hook",
+      "type": "data",
+      "check": {"metric": "hook_is_question_or_mystery", "equals": true},
+      "why": "Captions of the top reels open with a why/mystery question: 'Is kile ko jeetna itna mushkil kyon tha?', '12,000 पत्थर नेपाल से क्यों लाए?', 'केदारनाथ का सबसे बड़ा रहस्य!', 'Sirf 1 Kedar khula kyon?'.",
+      "fix": "Rewrite the hook as a why/how question with a number, answered at the end."
+    },
+    {
+      "id": "captions_always",
+      "type": "data",
+      "check": {"metric": "every_beat_has_caption_or_label", "equals": true},
+      "why": "All 12 references carry on-screen text in every shot (captions, labels or tags).",
+      "fix": "decide adds a caption overlay to every beat; keep it."
+    },
+    {
+      "id": "comment_cta",
+      "type": "craft",
+      "check": {"metric": "last_beat_kind", "equals": "cta"},
+      "why": "Reference captions ask a direct comment question (infoclipps: 'Which district are you watching from?'; ankuruncovers: 'Aap ise kaise jeette?'). Comments feed reach.",
+      "fix": "End with a one-line question the viewer can answer in one word."
+    },
+    {
+      "id": "no_repeat_camera",
+      "type": "craft",
+      "check": {"metric": "consecutive_same_camera_move", "equals": false},
+      "why": "Craft rule: repeated moves read as a slideshow.",
+      "fix": "decide rotates through the archetype camera palette."
+    },
+    {
+      "id": "safe_zones",
+      "type": "craft",
+      "check": {"metric": "text_in_safe_zone", "equals": true},
+      "why": "Instagram UI covers the top ~220 px, bottom ~380 px and right ~140 px of a 1080x1920 reel.",
+      "fix": "hud_overlay keeps text inside the safe area automatically."
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>diorama_shot</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<!-- relative URL: resolves against this page, so any --root that contains the repo works -->
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// ------------------------------------------------------------------ spec + defaults
+const S = window.__SPEC || {};
+const W = S.width || 1080, H = S.height || 1920, FPS = S.fps || 30;
+const DUR = S.duration_sec || 5;
+const N = Math.max(1, Math.round(DUR * FPS));
+const P = Object.assign({
+  layers: 'layers/layers.json',  // manifest written by prepare.py (relative to shot.json)
+  fov: 40,                       // vertical field of view of the reconstruction camera (deg)
+  depth_range: 3.0,              // far/near distance ratio of the scene (2 = flat relief, 5 = deep)
+  parallax: 1.0,                 // multiplier on the parallax budget (clamped 0..2); >1 = bolder, more reveal
+  push_mix: 0.3,                 // gentle forward drift added to non-push moves (0 = none)
+  max_zoom: 1.35,                // overscan budget; strength is auto-reduced to stay inside it
+  edge_cut: 0,                   // experimental: discard triangles steeper than this (disparity/uv), 0 = off
+  tiltshift: 0.55,               // 0..1 blur strength of the top/bottom bands
+  focus_y: null,                 // sharp band centre, 0 = top .. 1 = bottom (default: first anchor)
+  focus_band: 0.20,              // half-height of the sharp band (fraction of frame height)
+  grain: 0.035,                  // film grain amplitude (0..0.1)
+  vignette: 0.28,                // 0..1
+  haze: 0.0,                     // 0..1 depth haze towards haze_color (drifts slowly)
+  haze_color: '#e9eef2',
+  dust: 40,                      // number of drifting dust motes (0 = off)
+  saturation: 1.0,
+  contrast: 1.0,
+  pivot_uv: null,                // orbit/crane pivot (default: first uv anchor, else centre)
+  msaa: 0,                       // multisample count for the scene pass (4 = smoother, ~2x slower)
+  mesh_stride: 1,                // use every n-th depth sample for the mesh (2 = 4x fewer triangles)
+  anisotropy: 1,                 // texture anisotropic filtering (costly on CPU rendering)
+}, S.params || {});
+const CAM = Object.assign({ move: 'push_in', strength: 0.6, ease: 'inOutSine' }, S.camera || {});
+const strength0 = Math.min(1, Math.max(0, Number(CAM.strength ?? 0.6)));
+
+const specURL = new URL(window.__SPEC_URL || location.pathname, location.href);
+const rel = (p) => new URL(p, specURL).href;
+
+// ------------------------------------------------------------------ renderer
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, alpha: false });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // raw pass-through: pixels in = pixels out
+renderer.setClearColor(0x000000, 1);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(P.fov, W / H, 0.02, 100);
+const tanY = Math.tan(THREE.MathUtils.degToRad(P.fov) / 2), tanX = tanY * W / H;
+const Z_NEAR = 1.0, Z_FAR = Math.max(1.2, P.depth_range);
+const zOf = (delta) => 1 / (delta * (1 / Z_NEAR - 1 / Z_FAR) + 1 / Z_FAR); // disparity -> distance
+
+// ------------------------------------------------------------------ easing
+const EASE = {
+  linear: (t) => t,
+  inOutSine: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
+  inOutQuad: (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
+  inOutCubic: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  outCubic: (t) => 1 - Math.pow(1 - t, 3),
+  outSine: (t) => Math.sin((t * Math.PI) / 2),
+};
+const ease = EASE[CAM.ease] || EASE.inOutSine;
+
+// ------------------------------------------------------------------ helpers
+async function fetchU16(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('missing ' + url + ' (run prepare.py first)');
+  const buf = await r.arrayBuffer();
+  const dv = new DataView(buf), n = buf.byteLength / 2, out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = dv.getUint16(i * 2, true) / 65535;
+  return out;
+}
+function loadTex(url) {
+  return new Promise((res, rej) => new THREE.TextureLoader().load(url, (t) => {
+    t.colorSpace = THREE.NoColorSpace;
+    t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), Math.max(1, Number(P.anisotropy) || 1));
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    res(t);
+  }, undefined, () => rej(new Error('missing ' + url))));
+}
+function hexColor(h) { const c = new THREE.Color(h); return new THREE.Vector3(c.r, c.g, c.b); }
+function mulberry32(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// image cover-fit: image spans ndc [-AX,AX] x [-AY,AY] at the reference camera (origin, looking -z)
+let AX = 1, AY = 1;
+function worldFromUV(u, v, delta) {
+  const z = zOf(delta);
+  const nx = (2 * u - 1) * AX, ny = (1 - 2 * v) * AY;
+  return new THREE.Vector3(nx * tanX * z, ny * tanY * z, -z);
+}
+function sampleGrid(arr, mw, mh, u, v) { // bilinear
+  const x = Math.min(mw - 1, Math.max(0, u * (mw - 1))), y = Math.min(mh - 1, Math.max(0, v * (mh - 1)));
+  const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(mw - 1, x0 + 1), y1 = Math.min(mh - 1, y0 + 1);
+  const fx = x - x0, fy = y - y0;
+  const a = arr[y0 * mw + x0], b = arr[y0 * mw + x1], c = arr[y1 * mw + x0], d = arr[y1 * mw + x1];
+  return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+}
+function sampleRobust(arr, mw, mh, u, v) { // median of a 5x5 neighbourhood -> anchors don't snap to a depth edge
+  const vals = [];
+  for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) vals.push(sampleGrid(arr, mw, mh, u + i / mw, v + j / mh));
+  vals.sort((a, b) => a - b);
+  return vals[12];
+}
+
+// ------------------------------------------------------------------ layer meshes
+const layerVS = /* glsl */`
+  attribute float delta;
+  varying vec2 vUv; varying float vDelta; varying float vZ;
+  void main() {
+    vUv = uv; vDelta = delta;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vZ = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }`;
+const layerFS = /* glsl */`
+  uniform sampler2D map; uniform float edgeCut; uniform float haze; uniform vec3 hazeColor;
+  uniform float time; uniform float isBack;
+  varying vec2 vUv; varying float vDelta; varying float vZ;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+    return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+  void main() {
+    vec4 c = texture2D(map, vUv);
+    if (c.a < 0.02) discard;
+    if (edgeCut > 0.0 && isBack < 0.5) {
+      // slope of disparity w.r.t. uv is constant per triangle: steep = it bridges a depth jump
+      float slope = length(fwidth(vec2(vDelta))) / max(length(fwidth(vUv)), 1e-6);
+      if (slope > edgeCut) discard;
+    }
+    vec3 col = c.rgb;
+    if (haze > 0.0) {
+      float n = vnoise(vUv * 3.0 + vec2(time * 0.035, time * 0.01)) * 0.6 + vnoise(vUv * 7.0 - vec2(time * 0.02, 0.0)) * 0.4;
+      float h = haze * pow(1.0 - vDelta, 1.5) * (0.55 + 0.45 * n);
+      col = mix(col, hazeColor, clamp(h, 0.0, 0.85));
+    }
+    gl_FragColor = vec4(col, c.a);
+  }`;
+
+function decimate(arr, mw, mh, st) {
+  if (st <= 1) return [arr, mw, mh];
+  const nw = Math.floor((mw - 1) / st) + 1, nh = Math.floor((mh - 1) / st) + 1, out = new Float32Array(nw * nh);
+  for (let j = 0; j < nh; j++) for (let i = 0; i < nw; i++) out[j * nw + i] = arr[j * st * mw + i * st];
+  return [out, nw, nh];
+}
+function buildLayerMesh(tex, dep0, mw0, mh0, k, back) {
+  const [dep, mw, mh] = decimate(dep0, mw0, mh0, Math.max(1, Math.floor(Number(P.mesh_stride) || 1)));
+  const n = mw * mh;
+  const pos = new Float32Array(n * 3), uvs = new Float32Array(n * 2), del = new Float32Array(n);
+  for (let j = 0; j < mh; j++) for (let i = 0; i < mw; i++) {
+    const idx = j * mw + i, u = i / (mw - 1), v = j / (mh - 1), d = dep[idx];
+    const p = worldFromUV(u, v, d);
+    pos[idx * 3] = p.x; pos[idx * 3 + 1] = p.y; pos[idx * 3 + 2] = p.z;
+    uvs[idx * 2] = u; uvs[idx * 2 + 1] = 1 - v; // texture flipY
+    del[idx] = d;
+  }
+  const index = new Uint32Array((mw - 1) * (mh - 1) * 6);
+  let o = 0;
+  for (let j = 0; j < mh - 1; j++) for (let i = 0; i < mw - 1; i++) {
+    const a = j * mw + i, b = a + 1, c = a + mw, d = c + 1;
+    // split each quad along the diagonal with the smaller disparity change (fewer bridging slivers)
+    if (Math.abs(dep[a] - dep[d]) <= Math.abs(dep[b] - dep[c])) { index.set([a, c, d, a, d, b], o); }
+    else { index.set([a, c, b, b, c, d], o); }
+    o += 6;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  g.setAttribute('delta', new THREE.BufferAttribute(del, 1));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
+  const m = new THREE.ShaderMaterial({
+    vertexShader: layerVS, fragmentShader: layerFS,
+    uniforms: {
+      map: { value: tex }, edgeCut: { value: Number(P.edge_cut) || 0 }, haze: { value: Number(P.haze) || 0 },
+      hazeColor: { value: hexColor(P.haze_color) }, time: { value: 0 }, isBack: { value: back ? 1 : 0 },
+    },
+    transparent: !back, depthTest: true, depthWrite: true, side: THREE.DoubleSide,
+  });
+  m.extensions = { derivatives: true };
+  const mesh = new THREE.Mesh(g, m);
+  mesh.renderOrder = k; // far -> near
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
+// ------------------------------------------------------------------ dust motes
+let dust = null;
+function buildDust(count) {
+  const rnd = mulberry32(1337);
+  const n = Math.max(0, Math.floor(count));
+  const base = new Float32Array(n * 3), seed = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    const z = 0.45 + rnd() * (Z_FAR * 0.8 - 0.45);
+    base[i * 3] = (rnd() * 2 - 1) * tanX * z * 1.3;
+    base[i * 3 + 1] = (rnd() * 2 - 1) * tanY * z * 1.3;
+    base[i * 3 + 2] = -z;
+    seed[i * 4] = rnd(); seed[i * 4 + 1] = rnd(); seed[i * 4 + 2] = 0.5 + rnd(); seed[i * 4 + 3] = rnd();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(base, 3));
+  g.setAttribute('seed', new THREE.BufferAttribute(seed, 4));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { time: { value: 0 }, px: { value: H / (2 * tanY) } },
+    vertexShader: /* glsl */`
+      attribute vec4 seed; uniform float time; uniform float px; varying float vA;
+      void main() {
+        vec3 p = position;
+        float t = time;
+        p.x += sin(t * 0.35 * seed.z + seed.x * 6.283) * 0.02 * -p.z + t * 0.006 * (seed.y - 0.5);
+        p.y += t * 0.010 * seed.z + cos(t * 0.27 + seed.y * 6.283) * 0.015 * -p.z;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float size = (0.0025 + 0.004 * seed.w) * px / max(-mv.z, 0.05);
+        gl_PointSize = clamp(size, 1.0, 14.0);
+        vA = (0.25 + 0.5 * seed.x) * (0.6 + 0.4 * sin(t * 1.3 * seed.z + seed.w * 6.283));
+      }`,
+    fragmentShader: /* glsl */`
+      varying float vA;
+      void main() {
+        float r = length(gl_PointCoord - 0.5) * 2.0;
+        float a = smoothstep(1.0, 0.0, r) * vA * 0.55;
+        gl_FragColor = vec4(vec3(1.0, 0.98, 0.94) * a, a);
+      }`,
+    transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending,
+  });
+  const pts = new THREE.Points(g, m);
+  pts.renderOrder = 1000;
+  pts.frustumCulled = false;
+  return pts;
+}
+
+// ------------------------------------------------------------------ post pass (tilt-shift, grain, vignette)
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: Math.max(0, Number(P.msaa) || 0), type: THREE.UnsignedByteType, colorSpace: THREE.NoColorSpace });
+const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const postMat = new THREE.ShaderMaterial({
+  uniforms: {
+    tDiffuse: { value: rt.texture }, res: { value: new THREE.Vector2(W, H) },
+    blur: { value: 0 }, focusY: { value: 0.5 }, band: { value: 0.2 },
+    grain: { value: 0 }, vignette: { value: 0 }, frame: { value: 0 },
+    saturation: { value: 1 }, contrast: { value: 1 },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: /* glsl */`
+    uniform sampler2D tDiffuse; uniform vec2 res; uniform float blur, focusY, band, grain, vignette, frame, saturation, contrast;
+    varying vec2 vUv;
+    float hash(vec3 p){ p = fract(p * vec3(443.897, 441.423, 437.195)); p += dot(p, p.yxz + 19.19); return fract((p.x + p.y) * p.z); }
+    void main(){
+      float yTop = 1.0 - vUv.y;                     // 0 = top of frame
+      float dist = max(abs(yTop - focusY) - band, 0.0);
+      float r = blur * smoothstep(0.0, 0.32, dist); // blur radius in px
+      vec3 col;
+      if (r < 0.35) { col = texture2D(tDiffuse, vUv).rgb; }
+      else {
+        // 24-tap golden-angle disc, deterministic
+        vec3 acc = vec3(0.0); float wsum = 0.0;
+        for (int i = 0; i < 24; i++) {
+          float fi = float(i) + 0.5;
+          float rr = sqrt(fi / 24.0) * r;
+          float a = fi * 2.39996323;
+          vec2 o = vec2(cos(a), sin(a)) * rr / res;
+          acc += texture2D(tDiffuse, vUv + o).rgb; wsum += 1.0;
+        }
+        col = acc / wsum;
+      }
+      float l = dot(col, vec3(0.299, 0.587, 0.114));
+      col = mix(vec3(l), col, saturation);
+      col = (col - 0.5) * contrast + 0.5;
+      vec2 q = vUv - 0.5; q.x *= res.x / res.y;
+      float v = smoothstep(0.85, 0.25, length(q * vec2(1.25, 0.95)));
+      col *= mix(1.0, v, vignette);
+      float g = hash(vec3(gl_FragCoord.xy, frame)) - 0.5;
+      col += g * grain * (1.0 - 0.5 * l);
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+// ------------------------------------------------------------------ camera path
+let PIVOT = new THREE.Vector3(0, 0, -2), ZOOM = 1, STRENGTH = strength0;
+let backEdges = []; // world points on the border of the back layer (for overscan)
+const dirOf = { orbit_left: -1, orbit_right: 1, pan_left: -1, pan_right: 1, crane_down: -1, crane_up: 1 };
+
+// parallax budget per unit strength, as a fraction of frame width between nearest and farthest point
+const PMUL = Math.min(2, Math.max(0, Number(P.parallax ?? 1)));
+const PARALLAX = { lateral: 0.075 * PMUL, push: 0.30 * PMUL };
+
+function poseAt(t, strength) {
+  const e = ease(Math.min(1, Math.max(0, t)));
+  const move = CAM.move || 'static';
+  const span = 1 - 1 / Z_FAR;                                           // parallax factor near..far
+  const tLat = (strength * PARALLAX.lateral * 2 * tanX) / span;         // lateral travel (world units)
+  const tPush = Math.min(0.42, (strength * PARALLAX.push) / span);      // forward travel
+  const pos = new THREE.Vector3(0, 0, 0);
+  let look = null;
+  const s = dirOf[move] || 0;
+  const mixPush = Number(P.push_mix) || 0;
+  switch (move) {
+    case 'push_in': pos.z = -tPush * e; break;
+    case 'pull_out': pos.z = -tPush * (1 - e); break;
+    case 'pan_left': case 'pan_right': // truck: slide sideways, keep heading
+      pos.x = s * tLat * (e - 0.5); pos.z = -tPush * mixPush * e; break;
+    case 'orbit_left': case 'orbit_right': {
+      const zp = -PIVOT.z, th = s * (tLat / zp) * (e - 0.5);
+      pos.set(PIVOT.x + zp * Math.sin(th), PIVOT.y, PIVOT.z + zp * Math.cos(th));
+      pos.z -= tPush * mixPush * e;
+      look = PIVOT.clone(); look.z -= tPush * mixPush * e; break;
+    }
+    case 'crane_up': case 'crane_down': {
+      const zp = -PIVOT.z, th = s * (tLat / zp) * (e - 0.5) * (W / H < 1 ? 1.0 : 1.0);
+      pos.set(PIVOT.x, PIVOT.y + zp * Math.sin(th), PIVOT.z + zp * Math.cos(th));
+      pos.z -= tPush * mixPush * e;
+      look = PIVOT.clone(); look.z -= tPush * mixPush * e; break;
+    }
+    default: break; // static
+  }
+  return { pos, look, e };
+}
+function applyPose(pose, zoom) {
+  camera.position.copy(pose.pos);
+  camera.up.set(0, 1, 0);
+  if (pose.look) camera.lookAt(pose.look); else camera.lookAt(pose.pos.x, pose.pos.y, pose.pos.z - 1);
+  camera.zoom = zoom;
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true);
+}
+function requiredZoom(strength) {
+  let z = 1;
+  const v = new THREE.Vector3();
+  for (let s = 0; s <= 40; s++) {
+    applyPose(poseAt(s / 40, strength), 1);
+    let xl = -Infinity, xr = Infinity, yt = Infinity, yb = -Infinity;
+    for (const [side, p] of backEdges) {
+      v.copy(p).project(camera);
+      if (side === 0) xl = Math.max(xl, v.x); else if (side === 1) xr = Math.min(xr, v.x);
+      else if (side === 2) yt = Math.min(yt, v.y); else yb = Math.max(yb, v.y);
+    }
+    if (xl >= 0 || xr <= 0 || yt <= 0 || yb >= 0) return Infinity;
+    z = Math.max(z, -1 / xl, 1 / xr, 1 / yt, -1 / yb);
+  }
+  return z * 1.004;
+}
+
+// ------------------------------------------------------------------ anchors + label track
+let anchors = []; // {id, world}
+const track = {};
+function project(world) {
+  const v = world.clone().applyMatrix4(camera.matrixWorldInverse);
+  const inFront = v.z < -camera.near;
+  const n = world.clone().project(camera);
+  const x = (n.x + 1) / 2 * W, y = (1 - n.y) / 2 * H;
+  const vis = inFront && x >= 0 && x <= W && y >= 0 && y <= H ? 1 : 0;
+  return [Math.round(x * 10) / 10, Math.round(y * 10) / 10, vis];
+}
+
+// ------------------------------------------------------------------ boot
+const meshes = [];
+async function boot() {
+  const manURL = rel(P.layers);
+  const man = await (await fetch(manURL)).json().catch(() => { throw new Error('missing ' + manURL + ' (run prepare.py)'); });
+  const base = new URL('.', manURL).href;
+  const [iw, ih] = man.image_size, [mw, mh] = man.mesh_size;
+  const imgAspect = iw / ih, frameAspect = W / H;
+  if (imgAspect > frameAspect) { AX = imgAspect / frameAspect; AY = 1; } else { AX = 1; AY = frameAspect / imgAspect; }
+
+  const depthMesh = await fetchU16(base + man.depth_mesh);
+  const layerData = await Promise.all(man.layers.map(async (L) => [await loadTex(base + L.color), await fetchU16(base + L.depth)]));
+  layerData.forEach(([tex, dep], k) => {
+    const m = buildLayerMesh(tex, dep, mw, mh, k, k === 0);
+    meshes.push(m); scene.add(m);
+    if (k === 0) {
+      const step = Math.max(1, Math.floor(Math.max(mw, mh) / 64));
+      for (let i = 0; i < mw; i += step) {
+        backEdges.push([2, worldFromUV(i / (mw - 1), 0, dep[i])]);
+        backEdges.push([3, worldFromUV(i / (mw - 1), 1, dep[(mh - 1) * mw + i])]);
+      }
+      for (let j = 0; j < mh; j += step) {
+        backEdges.push([0, worldFromUV(0, j / (mh - 1), dep[j * mw])]);
+        backEdges.push([1, worldFromUV(1, j / (mh - 1), dep[j * mw + mw - 1])]);
+      }
+    }
+  });
+
+  for (const a of S.anchors || []) {
+    if (!Array.isArray(a.uv)) continue;
+    const [u, v] = a.uv;
+    anchors.push({ id: a.id, world: worldFromUV(u, v, sampleRobust(depthMesh, mw, mh, u, v)) });
+    track[a.id] = new Array(N).fill(null);
+  }
+  const pv = P.pivot_uv || (anchors.length ? (S.anchors.find((a) => Array.isArray(a.uv)) || {}).uv : null) || [0.5, 0.5];
+  PIVOT = worldFromUV(pv[0], pv[1], sampleRobust(depthMesh, mw, mh, pv[0], pv[1]));
+  PIVOT.x = 0; // orbit about the vertical axis through the frame centre line at the pivot depth
+  if ((CAM.move || '').startsWith('crane')) PIVOT.y = 0;
+
+  // safe parallax: shrink strength until the needed overscan fits max_zoom
+  const maxZ = Math.max(1.0, Number(P.max_zoom) || 1.35);
+  let st = strength0, z = requiredZoom(st);
+  for (let it = 0; it < 30 && z > maxZ && st > 0.001; it++) { st *= 0.85; z = requiredZoom(st); }
+  if (!isFinite(z) || z > maxZ) { st = 0; z = requiredZoom(0); }
+  STRENGTH = st; ZOOM = Math.max(1, z);
+
+  if (P.dust > 0) { dust = buildDust(P.dust); scene.add(dust); }
+
+  // focus band default: where the first anchor sits on the first frame
+  let focusY = P.focus_y;
+  if (focusY == null) {
+    applyPose(poseAt(0, STRENGTH), ZOOM);
+    focusY = anchors.length ? project(anchors[0].world)[1] / H : 0.5;
+    focusY = Math.min(0.75, Math.max(0.3, focusY));
+  }
+  postMat.uniforms.blur.value = Math.max(0, Number(P.tiltshift) || 0) * 14 * (H / 1920);
+  postMat.uniforms.focusY.value = focusY;
+  postMat.uniforms.band.value = Number(P.focus_band) || 0.2;
+  postMat.uniforms.grain.value = Number(P.grain) || 0;
+  postMat.uniforms.vignette.value = Number(P.vignette) || 0;
+  postMat.uniforms.saturation.value = Number(P.saturation) || 1;
+  postMat.uniforms.contrast.value = Number(P.contrast) || 1;
+
+  window.__diorama = { strength_requested: strength0, strength_used: STRENGTH, zoom: ZOOM, pivot: PIVOT.toArray(),
+    layers: man.layers.length, mesh: [mw, mh], focus_y: focusY };
+  console.log('[diorama] ' + JSON.stringify(window.__diorama));
+}
+
+window.__frameCount = N;
+window.__renderFrame = async (i) => {
+  const t = N > 1 ? i / (N - 1) : 0, sec = i / FPS;
+  applyPose(poseAt(t, STRENGTH), ZOOM);
+  for (const m of meshes) m.material.uniforms.time.value = sec;
+  if (dust) dust.material.uniforms.time.value = sec;
+  postMat.uniforms.frame.value = i;
+  renderer.setRenderTarget(rt);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+  for (const a of anchors) track[a.id][i] = project(a.world);
+};
+function anchorsAt(i) { // pose for frame i without drawing (used if a frame was never rendered)
+  applyPose(poseAt(N > 1 ? i / (N - 1) : 0, STRENGTH), ZOOM);
+  return Object.fromEntries(anchors.map((a) => [a.id, project(a.world)]));
+}
+window.__anchorsAt = anchorsAt;
+window.__labelTrack = () => {
+  const out = {};
+  for (const a of anchors) out[a.id] = track[a.id].map((p, i) => p || anchorsAt(i)[a.id]);
+  return { fps: FPS, width: W, height: H, frames: N, anchors: out };
+};
+window.__ready = boot();
+window.__ready.catch((e) => console.error('[diorama] ' + (e && e.message || e)));
+</script>
+</body>
+</html>

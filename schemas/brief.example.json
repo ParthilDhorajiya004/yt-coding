@@ -1,0 +1,98 @@
+{
+  "_help": "Written by the agent during R&D (skill: auto-director step 2). Every fact needs a source in `sources`. kind = hook | location | route | region | reveal | mystery | fact_number | detail | history_event | crowd | journey | battle | engineering | comparison | structure | cutaway | cta. Optional per beat: on_screen (short label), number {value, unit}, place (id from places), direction (south/north/east/west/up/down), subject_description (for the AI still), recipe (force), anchors (override). EXAMPLE ONLY: every fact below must be re-verified against sources before use.",
+  "topic": "Somnath Baan Stambh: the arrow pillar pointing south to Antarctica",
+  "language": "gu",
+  "platform": "instagram",
+  "font": "Noto Sans Gujarati",
+  "places": [
+    {
+      "id": "somnath",
+      "name": "Somnath",
+      "lon": 70.401,
+      "lat": 20.888
+    }
+  ],
+  "map_focus": [
+    "Gujarat"
+  ],
+  "map_highlight": [
+    {
+      "name": "Gujarat",
+      "color": "#FF5A36",
+      "start": 0.4
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_hook",
+      "kind": "hook",
+      "narration": "સોમનાથના આ સ્તંભ પરથી સીધી રેખા દોરો તો દક્ષિણ ધ્રુવ સુધી જમીન જ નથી... કેમ?",
+      "on_screen": "જમીન જ નથી?",
+      "subject_description": "the Baan Stambh arrow pillar on the sea wall of Somnath temple, a carved stone column topped by a globe with an arrow pointing south over the ocean",
+      "direction": "south"
+    },
+    {
+      "id": "b02_location",
+      "kind": "location",
+      "narration": "ગુજરાતના દરિયા કિનારે આવેલું સોમનાથ, બાર જ્યોતિર્લિંગમાં પહેલું.",
+      "on_screen": "સોમનાથ",
+      "place": "somnath"
+    },
+    {
+      "id": "b03_reveal",
+      "kind": "reveal",
+      "narration": "મંદિરની દરિયાઈ દીવાલ પર ઊભો છે બાણ સ્તંભ, જેના પર સંસ્કૃતમાં લખાણ કોતરેલું છે.",
+      "on_screen": "બાણ સ્તંભ",
+      "subject_description": "close view of a carved sandstone pillar with a Sanskrit inscription panel, Somnath temple and the sea behind"
+    },
+    {
+      "id": "b04_fact",
+      "kind": "fact_number",
+      "narration": "લખાણ કહે છે કે અહીંથી દક્ષિણ ધ્રુવ સુધી દસ હજાર કિલોમીટરમાં ક્યાંય જમીન નથી.",
+      "on_screen": "અબાધિત જ્યોતિર્માર્ગ",
+      "number": {
+        "value": 10000,
+        "unit": "km"
+      },
+      "subject_description": "a white clay globe with India at the top and a single glowing line running due south across empty ocean to Antarctica"
+    },
+    {
+      "id": "b05_history",
+      "kind": "history_event",
+      "narration": "આજનું મંદિર ૧૯૫૧માં ફરીથી ઊભું થયું, પણ સ્તંભ પરની આ માન્યતા એથી ઘણી જૂની ગણાય છે.",
+      "on_screen": "૧૯૫૧",
+      "number": {
+        "value": 1951,
+        "unit": ""
+      }
+    },
+    {
+      "id": "b06_crowd",
+      "kind": "crowd",
+      "narration": "આજે પણ ભક્તો આ સ્તંભ પાસે ઊભા રહીને દૂર સુધી ફેલાયેલો દરિયો નિહાળે છે, અને આ રહસ્ય વિશે વિચારે છે.",
+      "on_screen": "બાણ સ્તંભ"
+    },
+    {
+      "id": "b07_mystery",
+      "kind": "mystery",
+      "narration": "સદીઓ પહેલાં, ઉપગ્રહ કે નકશા વગર, આટલી ચોક્કસ વાત કોણે અને કેવી રીતે જાણી હશે?",
+      "on_screen": "નકશા વગર?"
+    },
+    {
+      "id": "b08_cta",
+      "kind": "cta",
+      "narration": "તમને શું લાગે છે, આ જ્ઞાન ક્યાંથી આવ્યું? કમેન્ટમાં લખો.",
+      "on_screen": "કમેન્ટમાં લખો"
+    }
+  ],
+  "sources": [
+    {
+      "fact": "Baan Stambh inscription at Somnath (asamudrānta dakṣiṇa dhruva paryanta abādhita jyotirmārga)",
+      "url": "https://en.wikipedia.org/wiki/Somnath_temple"
+    },
+    {
+      "fact": "Present temple inaugurated in 1951",
+      "url": "https://en.wikipedia.org/wiki/Somnath_temple"
+    }
+  ]
+}

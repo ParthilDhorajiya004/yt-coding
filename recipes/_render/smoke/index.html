@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#123">
+<script type="importmap">{"imports":{"three":"/recipes/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const S = window.__SPEC, W=S.width, H=S.height;
+const r = new THREE.WebGLRenderer({antialias:true}); r.setSize(W,H); document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40,W/H,0.1,100); cam.position.set(0,0,5);
+const m = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshNormalMaterial()); sc.add(m);
+window.__frameCount = Math.round(S.duration_sec*S.fps);
+window.__renderFrame = async (i)=>{ m.rotation.y = i/S.fps; r.render(sc,cam); };
+window.__ready = Promise.resolve();
+</script></body></html>

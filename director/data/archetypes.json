@@ -1,0 +1,92 @@
+{
+  "map_infographic": {
+    "name": "Glowing map infographic",
+    "evidence": ["DfCqOPzsyTt (infoclipps, Geography of Gujarat, 155k likes)"],
+    "visual_signature": [
+      "dark textured ground/satellite-style base",
+      "regions extruded with saturated fill and neon outline, highlighted one after another",
+      "round photo badges or district name tags",
+      "continuous camera, almost no hard cuts (measured 0 hard cuts in 72 s)"
+    ],
+    "best_for": ["geography", "regions", "districts", "routes", "distribution of places"],
+    "recipes": {"primary": "map_shot", "look": "glow_dark", "support": ["hud_overlay"]},
+    "beat_sec": [4.0, 9.0],
+    "camera_palette": ["push_in", "pan_right", "crane_down", "pan_left", "pull_out"],
+    "overlays": ["callout", "title", "caption"],
+    "palette": {"accent": "#FFC531", "hud": "#4FA8FF", "bg": "#1B1D22"}
+  },
+  "clay_diorama": {
+    "name": "White clay diorama explainer",
+    "evidence": [
+      "DbdstJuDCYf (prachin_bharat06, Kedarnath, 274k likes)",
+      "DhQLgc9QO34 / DhVNUljq6wY / DhaW7AGJA4m (india_adbhut)",
+      "Dfa852ThQYN (ansunifacts49)"
+    ],
+    "visual_signature": [
+      "snow-white / off-white miniature world, soft overcast light, pale blue water",
+      "one coloured hero subject (temple, statue) on white surroundings",
+      "faceless matte blue mannequin crowds",
+      "thin labels pinned to the scene, cyan holographic rings, glowing arrows, measurement lines",
+      "hard cut roughly every 3.5-10 s"
+    ],
+    "best_for": ["temples", "monuments", "mysteries", "how-it-was-built", "history facts with numbers"],
+    "recipes": {"primary": "diorama_shot", "look": "clay_white", "support": ["blender_hero", "map_shot", "hud_overlay"]},
+    "beat_sec": [3.5, 8.0],
+    "camera_palette": ["push_in", "orbit_left", "crane_up", "pan_right", "orbit_right", "pull_out"],
+    "overlays": ["callout", "scan_ring", "arrow", "measure", "counter", "title", "caption"],
+    "palette": {"accent": "#FF5A36", "hud": "#5FF2E6", "bg": "#F2F3F5"}
+  },
+  "realistic_diorama": {
+    "name": "Realistic diorama / aerial explainer",
+    "evidence": [
+      "Da4TqUhjCnF (prachin_bharat06, Padmanabhaswamy, 358k likes)",
+      "DhIw2PVR-F4 (factsprofezzor, Jatayu, 36k likes)"
+    ],
+    "visual_signature": [
+      "realistic stone/landscape textures, darker or natural daylight palette",
+      "blue mannequins for scale, cutaway vaults or aerial establishing shots",
+      "cyan wireframe boxes, red arrows, big numbers"
+    ],
+    "best_for": ["treasure/vault stories", "aerial landmarks", "structures with hidden parts"],
+    "recipes": {"primary": "diorama_shot", "look": "realistic", "support": ["blender_hero", "hud_overlay"]},
+    "beat_sec": [2.0, 7.0],
+    "camera_palette": ["push_in", "crane_down", "orbit_right", "pan_left", "pull_out"],
+    "overlays": ["callout", "counter", "arrow", "measure", "title", "caption"],
+    "palette": {"accent": "#FF3B30", "hud": "#3DF5FF", "bg": "#2A2A2A"}
+  },
+  "stylized_3d_story": {
+    "name": "Stylized 3D story (game-engine look)",
+    "evidence": [
+      "Dfn_M5JjkSO (ankuruncovers, Daulatabad, 393k likes)",
+      "DhHQpgKBcqv (ankuruncovers, Panch Kedar, 127k likes)",
+      "DhaUezoyWb4 (pravin.tidame_, Kailash, 331k likes, with facecam)"
+    ],
+    "visual_signature": [
+      "fully 3D stylized environments (mountains, forts, temples) with weather/particles",
+      "story narration with Hindi phrase captions in a pill, name tags top-left",
+      "cinematic flythroughs, characters optional"
+    ],
+    "best_for": ["story-led history", "journeys", "battles/sieges", "legends"],
+    "recipes": {"primary": "blender_hero", "look": "clay_white", "support": ["map_shot", "hud_overlay"]},
+    "beat_sec": [1.6, 8.7],
+    "camera_palette": ["crane_up", "push_in", "orbit_left", "pan_right", "crane_down"],
+    "overlays": ["caption", "callout", "title", "counter"],
+    "palette": {"accent": "#FFD24A", "hud": "#FFFFFF", "bg": "#3A4A5A"}
+  },
+  "engineering_cutaway": {
+    "name": "Engineering cutaway (dark, data-driven)",
+    "evidence": ["DgzrXfOu-Ug (learnwithdev.hq, Statue of Unity, 108k likes)"],
+    "visual_signature": [
+      "dark stormy blue-grey world, one structure",
+      "x-ray / cutaway internals, wind particle streams, measurement lines with big numbers",
+      "word-by-word captions with yellow key words",
+      "long continuous shots (measured median 29 s between hard cuts)"
+    ],
+    "best_for": ["how it stands/works", "structures", "physics of a monument", "comparisons of size"],
+    "recipes": {"primary": "blender_hero", "look": "dark_cutaway", "support": ["hud_overlay"]},
+    "beat_sec": [3.0, 9.0],
+    "camera_palette": ["crane_up", "orbit_left", "push_in", "crane_down", "orbit_right"],
+    "overlays": ["measure", "counter", "caption", "callout"],
+    "palette": {"accent": "#FFD400", "hud": "#5FF2E6", "bg": "#1C2430"}
+  }
+}

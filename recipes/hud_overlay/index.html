@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hud_overlay</title>
+<!-- Fonts are bundled locally via npm (@fontsource/*): no network at render time. -->
+<link rel="stylesheet" href="../node_modules/@fontsource/montserrat/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/montserrat/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/montserrat/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-gujarati/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-gujarati/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-gujarati/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-devanagari/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-devanagari/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-devanagari/800.css">
+<link rel="stylesheet" href="hud.css">
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="stage">
+  <svg id="gfx" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glow-s" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="glow-l" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7"/>
+      </filter>
+      <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000" flood-opacity="0.45"/>
+      </filter>
+    </defs>
+  </svg>
+  <div id="html"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

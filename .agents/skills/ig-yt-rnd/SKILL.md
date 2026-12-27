@@ -9,6 +9,8 @@ description: >-
 
 # Instagram & YouTube 3D R&D Workflow
 
+> **Superseded** by `.agents/skills/auto-director/SKILL.md` (code-first auto-director). This file is kept for the 2026-12-26 video only; its Blender-only rule no longer applies to new videos.
+
 Keep every video isolated in `videos/<YYYY-MM-DD_slug>/` via `scripts/new_video.ps1`.
 
 ## MAIN RULE

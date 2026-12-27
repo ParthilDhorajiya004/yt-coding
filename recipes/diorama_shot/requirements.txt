@@ -1,0 +1,12 @@
+# diorama_shot / prepare.py (depth estimation + layer split). The render step only needs the
+# shared harness deps (playwright, numpy, pillow) and node_modules/three.
+#
+# torch: install the build that matches your machine FIRST, then the rest:
+#   CPU only (any OS):   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   NVIDIA GPU (Win/Lin): pip install torch --index-url https://download.pytorch.org/whl/cu124
+# prepare.py picks CUDA automatically when available, else CPU (Small model: ~5-30 s per image on CPU).
+torch>=2.2
+transformers>=4.45      # Depth-Anything-V2 support; tested with the depth-anything/Depth-Anything-V2-Small-hf model
+numpy>=1.24
+pillow>=10.0
+# No opencv / scipy needed: guided filter, morphology and inpainting are pure numpy.
