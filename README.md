@@ -23,5 +23,3 @@ yt-coding/
 3. Give the agent your reference video (file or link), topic, and target platform (`instagram`, `youtube-shorts`, or `youtube`).
 4. On first run, the agent checks installed tools (`check_env.ps1`) and asks approval before installing anything missing.
 5. After reference breakdown + R&D + 5 weaknesses + script/shot plan, the agent pauses for your approval before generating voiceover and shot code.
-
-
