@@ -1,0 +1,93 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoGujarati";
+      src: url("assets/fonts/NotoSansGujarati-Regular.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "NotoGujarati", sans-serif;
+      color: #FFFDF7;
+      overflow: hidden;
+    }
+    #bahuchar-plate {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    #bahuchar-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 16, 0.36) 0%, rgba(8, 10, 16, 0.0) 28%, rgba(8, 10, 16, 0.0) 64%, rgba(8, 10, 16, 0.42) 100%);
+      pointer-events: none;
+    }
+    #bahuchar-pill {
+      position: absolute;
+      left: 120px;
+      top: 294px;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px 10px 10px;
+      border-radius: 20px;
+      background: rgba(10, 12, 20, 0.56);
+      border: 1.5px solid rgba(251, 191, 36, 0.52);
+    }
+    #bahuchar-rank {
+      min-width: 68px;
+      height: 68px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FBBF24, #B45309);
+      color: #090D16;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #bahuchar-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #bahuchar-name {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #FFFDF7;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+    }
+    #bahuchar-sub {
+      font-size: 28px;
+      font-weight: 600;
+      color: #FDE68A;
+    }
+  </style>
+  <div id="root" data-composition-id="bahuchar" data-width="1080" data-height="1920">
+    <video id="bahuchar-plate" class="clip" src="assets/plates/shot_04_bahuchar.mp4" muted playsinline data-start="0" data-duration="8.286"></video>
+    <div id="bahuchar-vignette" data-layout-ignore="true"></div>
+    <div id="bahuchar-pill" class="clip" data-start="0.08" data-duration="8.146">
+      <div id="bahuchar-rank">#૪</div>
+      <div id="bahuchar-meta">
+        <div id="bahuchar-name">બહુચરાજી • મહેસાણા</div>
+        <div id="bahuchar-sub">૧૭૮૩થી ત્રણ મંદિર • બાલા યંત્ર</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bahuchar-pill", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.08)
+      .to("#bahuchar-pill", { opacity: 0, duration: 0.22, ease: "power2.in" }, 8.006);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["bahuchar"] = tl;
+  </script>
+</template>

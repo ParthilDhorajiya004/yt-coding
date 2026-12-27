@@ -1,0 +1,28 @@
+{
+  "video": "D:\\rudy youtube\\yt coding\\videos\\2026-12-26_reel-dgy0iory7p7\\output\\test_10s.mp4",
+  "metadata": {
+    "duration_sec": 10.0,
+    "size_mb": 2.84,
+    "width": 1080,
+    "height": 1920,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "has_audio": true
+  },
+  "black_segments": [],
+  "loudness": {
+    "integrated_lufs": -14.4,
+    "loudness_range_lu": 0.9,
+    "true_peak_dbtp": -1.3
+  },
+  "review_frames": [
+    "qa_001.png",
+    "qa_002.png",
+    "qa_003.png",
+    "qa_004.png",
+    "qa_005.png",
+    "qa_006.png"
+  ],
+  "contact_sheet": "qa_contact_sheet.png",
+  "warnings": []
+}

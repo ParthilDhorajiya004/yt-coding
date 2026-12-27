@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <title>ગુજરાતના ૬ શક્તિધામ</title>
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #080a10; }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="main"
+    data-start="0"
+    data-duration="57.055"
+    data-width="1080"
+    data-height="1920"
+    data-fps="24"
+  >
+    <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.000" data-duration="4.072" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="madh" data-composition-id="madh" data-composition-src="compositions/madh.html" data-start="4.072" data-duration="8.411" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="khodal" data-composition-id="khodal" data-composition-src="compositions/khodal.html" data-start="12.483" data-duration="8.128" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="bahuchar" data-composition-id="bahuchar" data-composition-src="compositions/bahuchar.html" data-start="20.612" data-duration="8.286" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="harsiddhi" data-composition-id="harsiddhi" data-composition-src="compositions/harsiddhi.html" data-start="28.898" data-duration="7.714" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="pavagadh" data-composition-id="pavagadh" data-composition-src="compositions/pavagadh.html" data-start="36.612" data-duration="8.139" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="ambaji" data-composition-id="ambaji" data-composition-src="compositions/ambaji.html" data-start="44.751" data-duration="8.112" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="52.862" data-duration="4.193" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div
+      id="captions"
+      data-composition-id="captions"
+      data-composition-src="compositions/captions.html"
+      data-start="0"
+      data-duration="57.055"
+      data-track-index="2"
+      data-track-kind="captions"
+      data-width="1080"
+      data-height="1920"
+    ></div>
+
+    <audio
+      id="voice"
+      class="clip"
+      src="assets/audio/voice_48k.wav"
+      data-start="0"
+      data-duration="57.055"
+      data-volume="1"
+      data-track-index="3"
+    ></audio>
+    <audio
+      id="score"
+      class="clip"
+      src="assets/audio/score_ducked.wav"
+      data-start="0"
+      data-duration="57.055"
+      data-volume="1"
+      data-track-index="4"
+    ></audio>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

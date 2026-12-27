@@ -1,0 +1,79 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoGujarati";
+      src: url("assets/fonts/NotoSansGujarati-Regular.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "NotoGujarati", sans-serif;
+      color: #FFFDF7;
+      overflow: hidden;
+    }
+    #outro-plate {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    #outro-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 16, 0.36) 0%, rgba(8, 10, 16, 0.0) 28%, rgba(8, 10, 16, 0.0) 64%, rgba(8, 10, 16, 0.42) 100%);
+      pointer-events: none;
+    }
+    #outro-hud {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 540px;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: rgba(10, 14, 24, 0.70);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      text-align: left;
+    }
+    #outro-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B, #B45309);
+      color: #090D16;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    #outro-title {
+      margin-top: 10px;
+      font-size: 46px;
+      font-weight: 800;
+      color: #FFFDF7;
+      line-height: 1.2;
+    }
+    #outro-sub {
+      margin-top: 6px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #FCD34D;
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <video id="outro-plate" class="clip" src="assets/plates/shot_08_cta.mp4" muted playsinline data-start="0" data-duration="4.193"></video>
+    <div id="outro-vignette" data-layout-ignore="true"></div>
+    <div id="outro-hud" class="clip" data-start="0.1" data-duration="4.043">
+      <div id="outro-badge">જય માતાજી</div>
+      <div id="outro-title">ગુજરાતના ૬ શક્તિધામ</div>
+      <div id="outro-sub">શેર &amp; સેવ કરો • ગુજરાત યાત્રા</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#outro-hud", { opacity: 0, scale: 0.94, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.1);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

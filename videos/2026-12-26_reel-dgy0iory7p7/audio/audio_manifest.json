@@ -1,0 +1,23 @@
+{
+  "sample_rate": 48000,
+  "duration_sec": 57.055,
+  "bpm": 120.0,
+  "cut_times_sec": [
+    0.0,
+    4.072,
+    12.483,
+    20.612,
+    28.898,
+    36.612,
+    44.751,
+    52.862
+  ],
+  "files": [
+    "bgm_bed.wav",
+    "sfx_cuts.wav",
+    "score_raw.wav",
+    "voice_48k.wav",
+    "score_ducked.wav",
+    "final_mix.wav"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "still",
+  "resolution": "540x960",
+  "samples": 10,
+  "fps": 24,
+  "shots": [
+    {
+      "id": "01_hook",
+      "seconds": 4.0,
+      "frames": 96,
+      "elapsed_sec": 5.8,
+      "sec_per_frame": 5.8,
+      "estimated_shot_sec": 556.5
+    },
+    {
+      "id": "04_bahuchar",
+      "seconds": 6.0,
+      "frames": 144,
+      "elapsed_sec": 6.2,
+      "sec_per_frame": 6.2,
+      "estimated_shot_sec": 892.5
+    },
+    {
+      "id": "06_pavagadh",
+      "seconds": 6.5,
+      "frames": 156,
+      "elapsed_sec": 5.31,
+      "sec_per_frame": 5.31,
+      "estimated_shot_sec": 827.6
+    }
+  ],
+  "total_frames": 396,
+  "total_elapsed_sec": 17.3,
+  "estimated_full_render_sec": 2276.7,
+  "estimated_full_render_min": 37.95
+}

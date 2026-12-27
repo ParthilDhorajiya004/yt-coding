@@ -1,0 +1,17 @@
+[
+  {
+    "id": "line_01_hook",
+    "text": "Replace with hook line.",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "pause_after": 0.2
+  },
+  {
+    "id": "line_02_setup",
+    "text": "Replace with setup line.",
+    "voice": "af_heart",
+    "speed": 1.0,
+    "pause_after": 0.2
+  }
+]
+

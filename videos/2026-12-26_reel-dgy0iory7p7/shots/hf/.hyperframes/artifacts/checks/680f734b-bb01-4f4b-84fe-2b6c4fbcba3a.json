@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 42,
+    "samples": [
+      2.333,
+      7,
+      11.667,
+      16.333,
+      21,
+      25.667,
+      30.333,
+      35,
+      39.667,
+      41.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 80,
+      "faces": 1
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.333,
+      11.667,
+      21,
+      30.333,
+      39.667
+    ],
+    "checked": 21,
+    "passed": 21
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"૧૪મી સદી\" at 26 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "૧૪મી સદી",
+        "selector": "#madh-timeline-svg > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/madh.html",
+        "bbox": {
+          "x": 180.49,
+          "y": 1204.59,
+          "width": 93.8,
+          "height": 32.92
+        },
+        "time": 4,
+        "times": [
+          4,
+          4,
+          4,
+          4.125
+        ],
+        "fontPx": 25.6,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(1)",
+            "text": "૧૪મી સદી",
+            "fontPx": 25.6,
+            "time": 4,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(2)",
+            "text": "૧૮૧૯",
+            "fontPx": 25.6,
+            "time": 4,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(3)",
+            "text": "૨૦૦૧",
+            "fontPx": 25.6,
+            "time": 4,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(4)",
+            "text": "અડગ",
+            "fontPx": 25.6,
+            "time": 4.125,
+            "seconds": 4.75
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"તળેટી ધામ\" at 27 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "તળેટી ધામ",
+        "selector": "#harsiddhi-profile > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/harsiddhi.html",
+        "bbox": {
+          "x": 172.72,
+          "y": 1126.17,
+          "width": 100.47,
+          "height": 34.32
+        },
+        "time": 22,
+        "times": [
+          22,
+          22,
+          22
+        ],
+        "fontPx": 26.7,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#harsiddhi-profile > text:nth-of-type(1)",
+            "text": "તળેટી ધામ",
+            "fontPx": 26.7,
+            "time": 22,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#harsiddhi-profile > text:nth-of-type(2)",
+            "text": "~૩૦૦ પગથિયાં",
+            "fontPx": 26.7,
+            "time": 22,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#harsiddhi-profile > text:nth-of-type(3)",
+            "text": "ડુંગર શિખર",
+            "fontPx": 26.7,
+            "time": 22,
+            "seconds": 4.875
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 336
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

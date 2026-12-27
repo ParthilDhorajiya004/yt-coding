@@ -1,0 +1,93 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoGujarati";
+      src: url("assets/fonts/NotoSansGujarati-Regular.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "NotoGujarati", sans-serif;
+      color: #FFFDF7;
+      overflow: hidden;
+    }
+    #pavagadh-plate {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    #pavagadh-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 16, 0.36) 0%, rgba(8, 10, 16, 0.0) 28%, rgba(8, 10, 16, 0.0) 64%, rgba(8, 10, 16, 0.42) 100%);
+      pointer-events: none;
+    }
+    #pavagadh-pill {
+      position: absolute;
+      left: 120px;
+      top: 294px;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px 10px 10px;
+      border-radius: 20px;
+      background: rgba(10, 12, 20, 0.56);
+      border: 1.5px solid rgba(251, 191, 36, 0.52);
+    }
+    #pavagadh-rank {
+      min-width: 68px;
+      height: 68px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FBBF24, #B45309);
+      color: #090D16;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #pavagadh-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #pavagadh-name {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #FFFDF7;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+    }
+    #pavagadh-sub {
+      font-size: 28px;
+      font-weight: 600;
+      color: #FDE68A;
+    }
+  </style>
+  <div id="root" data-composition-id="pavagadh" data-width="1080" data-height="1920">
+    <video id="pavagadh-plate" class="clip" src="assets/plates/shot_06_pavagadh.mp4" muted playsinline data-start="0" data-duration="8.139"></video>
+    <div id="pavagadh-vignette" data-layout-ignore="true"></div>
+    <div id="pavagadh-pill" class="clip" data-start="0.08" data-duration="7.999">
+      <div id="pavagadh-rank">#૨</div>
+      <div id="pavagadh-meta">
+        <div id="pavagadh-name">પાવાગઢ • ૨,૩૭૪ પગથિયાં</div>
+        <div id="pavagadh-sub">મા મહાકાળી શક્તિપીઠ</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pavagadh-pill", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.08)
+      .to("#pavagadh-pill", { opacity: 0, duration: 0.22, ease: "power2.in" }, 7.859);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["pavagadh"] = tl;
+  </script>
+</template>

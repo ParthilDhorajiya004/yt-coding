@@ -1,0 +1,28 @@
+{
+  "mode": "benchmark_final",
+  "resolution": "1080x1920",
+  "samples": 32,
+  "fps": 24,
+  "shots": [
+    {
+      "id": "01_hook",
+      "seconds": 4.0,
+      "frames": 96,
+      "elapsed_sec": 45.34,
+      "sec_per_frame": 45.34,
+      "estimated_shot_sec": 4352.7
+    },
+    {
+      "id": "06_pavagadh",
+      "seconds": 6.5,
+      "frames": 156,
+      "elapsed_sec": 34.88,
+      "sec_per_frame": 34.88,
+      "estimated_shot_sec": 5441.3
+    }
+  ],
+  "total_frames": 252,
+  "total_elapsed_sec": 80.22,
+  "estimated_full_render_sec": 9794.0,
+  "estimated_full_render_min": 163.23
+}

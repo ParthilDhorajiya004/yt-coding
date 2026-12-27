@@ -1,0 +1,13 @@
+.env
+.venv-guj-voice/
+.hf_models/
+.pip-cache/
+.tmp/
+__pycache__/
+*.pyc
+node_modules/
+tools/
+voices/wav/
+videos/*/.cache/
+videos/*/shots/_frames/
+

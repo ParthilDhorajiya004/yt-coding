@@ -1,0 +1,9 @@
+{
+  "name": "gujarat-6-shakti-dhams",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "^3.12.7"
+  }
+}
+

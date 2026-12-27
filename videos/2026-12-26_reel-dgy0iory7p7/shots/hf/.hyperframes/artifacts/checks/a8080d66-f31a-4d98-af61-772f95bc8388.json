@@ -1,0 +1,617 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#yantra-stage\" runs from 6.18s to 6.4s, past its enclosing clip's window (1.4s to 6.3s), so it is still animating when the beat ends.",
+        "selector": "#yantra-stage",
+        "dataAttributes": {},
+        "sourceFile": "D:\\rudy youtube\\yt coding\\videos\\2026-12-26_reel-dgy0iory7p7\\shots\\hf\\compositions\\ambaji.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 6.3s, or extend the enclosing clip's data-duration to cover 6.4s."
+      }
+    ],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 5,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 25.667,
+        "selector": "#harsiddhi-profile > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 424,
+          "top": 1135.63,
+          "right": 544.05,
+          "bottom": 1164.63,
+          "width": 120.05,
+          "height": 29
+        },
+        "containerSelector": "#harsiddhi-slope",
+        "text": "~૩૦૦ પગથિયાં",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 169,
+          "top": 1115.63,
+          "right": 829,
+          "bottom": 1151.63,
+          "width": 660,
+          "height": 36
+        },
+        "lifetime": {
+          "start": 21.8,
+          "end": 26.9
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/harsiddhi.html",
+        "bbox": {
+          "x": 424,
+          "y": 1135.63,
+          "width": 120.05,
+          "height": 29
+        },
+        "firstSeen": 25.667,
+        "lastSeen": 25.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7,
+        "selector": "#madh-timeline-svg > text:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 161,
+          "top": 1178.25,
+          "right": 241.78,
+          "bottom": 1207.25,
+          "width": 80.78,
+          "height": 29
+        },
+        "containerSelector": "#madh-timeline-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 149,
+          "top": 1150.25,
+          "right": 849,
+          "bottom": 1204.25,
+          "width": 700,
+          "height": 54
+        },
+        "overflow": {
+          "bottom": 3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/madh.html",
+        "bbox": {
+          "x": 161,
+          "y": 1178.25,
+          "width": 80.78,
+          "height": 29
+        },
+        "firstSeen": 7,
+        "lastSeen": 7,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7,
+        "selector": "#madh-timeline-svg > text:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 359,
+          "top": 1178.25,
+          "right": 407.5,
+          "bottom": 1207.25,
+          "width": 48.5,
+          "height": 29
+        },
+        "containerSelector": "#madh-timeline-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 149,
+          "top": 1150.25,
+          "right": 849,
+          "bottom": 1204.25,
+          "width": 700,
+          "height": 54
+        },
+        "overflow": {
+          "bottom": 3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/madh.html",
+        "bbox": {
+          "x": 359,
+          "y": 1178.25,
+          "width": 48.5,
+          "height": 29
+        },
+        "firstSeen": 7,
+        "lastSeen": 7,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7,
+        "selector": "#madh-timeline-svg > text:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 579,
+          "top": 1178.25,
+          "right": 627.5,
+          "bottom": 1207.25,
+          "width": 48.5,
+          "height": 29
+        },
+        "containerSelector": "#madh-timeline-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 149,
+          "top": 1150.25,
+          "right": 849,
+          "bottom": 1204.25,
+          "width": 700,
+          "height": 54
+        },
+        "overflow": {
+          "bottom": 3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/madh.html",
+        "bbox": {
+          "x": 579,
+          "y": 1178.25,
+          "width": 48.5,
+          "height": 29
+        },
+        "firstSeen": 7,
+        "lastSeen": 7,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7,
+        "selector": "#madh-timeline-svg > text:nth-of-type(4)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 764,
+          "top": 1178.25,
+          "right": 809.01,
+          "bottom": 1207.25,
+          "width": 45.01,
+          "height": 29
+        },
+        "containerSelector": "#madh-timeline-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 149,
+          "top": 1150.25,
+          "right": 849,
+          "bottom": 1204.25,
+          "width": 700,
+          "height": 54
+        },
+        "overflow": {
+          "bottom": 3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/madh.html",
+        "bbox": {
+          "x": 764,
+          "y": 1178.25,
+          "width": 45.01,
+          "height": 29
+        },
+        "firstSeen": 7,
+        "lastSeen": 7,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7
+        ]
+      },
+      {
+        "code": "graphic_over_face",
+        "severity": "info",
+        "time": 35,
+        "selector": "#ambaji-card",
+        "containerSelector": "#ambaji-plate",
+        "text": "",
+        "message": "A graphic (#ambaji-card) covers 68% of a face in the video beneath it.",
+        "rect": {
+          "left": 120,
+          "top": 970,
+          "right": 880,
+          "bottom": 1151.25,
+          "width": 760,
+          "height": 181.25
+        },
+        "coveredFraction": 0.68,
+        "faceRect": {
+          "x": 144,
+          "y": 1019.65,
+          "width": 205.88,
+          "height": 205.96
+        },
+        "fixHint": "Move the graphic off the face, or mark an intended overlap with data-layout-allow-on-face.",
+        "dataAttributes": {
+          "data-start": "0.9",
+          "data-duration": "5.5"
+        },
+        "sourceFile": "compositions/ambaji.html",
+        "bbox": {
+          "x": 120,
+          "y": 970,
+          "width": 760,
+          "height": 181.25
+        },
+        "firstSeen": 35,
+        "lastSeen": 35,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35
+        ]
+      }
+    ],
+    "duration": 42,
+    "samples": [
+      2.333,
+      7,
+      11.667,
+      16.333,
+      21,
+      25.667,
+      30.333,
+      35,
+      39.667,
+      41.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 90,
+      "faces": 1
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.333,
+      11.667,
+      21,
+      30.333,
+      39.667
+    ],
+    "checked": 21,
+    "passed": 21
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"૧૪મી સદી\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "૧૪મી સદી",
+        "selector": "#madh-timeline-svg > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/madh.html",
+        "bbox": {
+          "x": 161,
+          "y": 1178.25,
+          "width": 80.61,
+          "height": 26
+        },
+        "time": 4,
+        "times": [
+          4,
+          4,
+          4,
+          4.125
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(1)",
+            "text": "૧૪મી સદી",
+            "fontPx": 22,
+            "time": 4,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(2)",
+            "text": "૧૮૧૯",
+            "fontPx": 22,
+            "time": 4,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(3)",
+            "text": "૨૦૦૧",
+            "fontPx": 22,
+            "time": 4,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#madh-timeline-svg > text:nth-of-type(4)",
+            "text": "અડગ",
+            "fontPx": 22,
+            "time": 4.125,
+            "seconds": 4.75
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"લાખ+\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "લાખ+",
+        "selector": "#khodal-stat-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/khodal.html",
+        "bbox": {
+          "x": 197.88,
+          "y": 1081.41,
+          "width": 52.25,
+          "height": 29
+        },
+        "time": 10,
+        "times": [
+          10,
+          10
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#khodal-stat-sub",
+            "text": "લાખ+",
+            "fontPx": 22,
+            "time": 10,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#khodal-fact-body",
+            "text": "૨૧ જાન્યુઆરી ૨૦૧૭ના રોજ એકસાથે રાષ્ટ્રગાન ગાઈ રચ્યો વિશ્વ વિક્રમ",
+            "fontPx": 27,
+            "time": 10,
+            "seconds": 4.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"૧. આદ્યસ્થાન\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "૧. આદ્યસ્થાન",
+        "selector": "#bahuchar-pills > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bahuchar.html",
+        "bbox": {
+          "x": 201.33,
+          "y": 1125,
+          "width": 121.33,
+          "height": 32
+        },
+        "time": 16.375,
+        "times": [
+          16.375,
+          16.5,
+          16.625
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 4.5,
+        "elements": [
+          {
+            "selector": "#bahuchar-pills > div:nth-of-type(1)",
+            "text": "૧. આદ્યસ્થાન",
+            "fontPx": 24,
+            "time": 16.375,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#bahuchar-pills > div:nth-of-type(2)",
+            "text": "૨. મધ્ય સ્થાન",
+            "fontPx": 24,
+            "time": 16.5,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#bahuchar-pills > div:nth-of-type(3)",
+            "text": "૩. મુખ્ય મંદિર",
+            "fontPx": 24,
+            "time": 16.625,
+            "seconds": 4.25
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"તળેટી ધામ\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "તળેટી ધામ",
+        "selector": "#harsiddhi-profile > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/harsiddhi.html",
+        "bbox": {
+          "x": 161,
+          "y": 1120.31,
+          "width": 82.8,
+          "height": 29
+        },
+        "time": 22,
+        "times": [
+          22,
+          22,
+          22
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#harsiddhi-profile > text:nth-of-type(1)",
+            "text": "તળેટી ધામ",
+            "fontPx": 22,
+            "time": 22,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#harsiddhi-profile > text:nth-of-type(2)",
+            "text": "~૩૦૦ પગથિયાં",
+            "fontPx": 22,
+            "time": 22,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#harsiddhi-profile > text:nth-of-type(3)",
+            "text": "ડુંગર શિખર",
+            "fontPx": 22,
+            "time": 22,
+            "seconds": 4.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"પછી ૨૦૨૨માં ફરી ધજા\" at 23 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "પછી ૨૦૨૨માં ફરી ધજા",
+        "selector": "#pavagadh-stats > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/pavagadh.html",
+        "bbox": {
+          "x": 166,
+          "y": 1061.68,
+          "width": 189.94,
+          "height": 30
+        },
+        "time": 28,
+        "times": [
+          28,
+          28,
+          28
+        ],
+        "fontPx": 23,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#pavagadh-stats > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "પછી ૨૦૨૨માં ફરી ધજા",
+            "fontPx": 23,
+            "time": 28,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pavagadh-stats > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "માચી ચોકથી પગથિયાં",
+            "fontPx": 23,
+            "time": 28,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pavagadh-fact-body",
+            "text": "ચાંપાનેર-પાવાગઢ પુરાતત્વ ઉદ્યાન (UNESCO ૨૦૦૪) શિખરે પુનઃનિર્મિત સુવર્ણ કળશ",
+            "fontPx": 27,
+            "time": 28,
+            "seconds": 4.875
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 336
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

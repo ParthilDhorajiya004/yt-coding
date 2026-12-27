@@ -1,0 +1,93 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NotoGujarati";
+      src: url("assets/fonts/NotoSansGujarati-Regular.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "NotoGujarati", sans-serif;
+      color: #FFFDF7;
+      overflow: hidden;
+    }
+    #harsiddhi-plate {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    #harsiddhi-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 16, 0.36) 0%, rgba(8, 10, 16, 0.0) 28%, rgba(8, 10, 16, 0.0) 64%, rgba(8, 10, 16, 0.42) 100%);
+      pointer-events: none;
+    }
+    #harsiddhi-pill {
+      position: absolute;
+      left: 120px;
+      top: 294px;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px 10px 10px;
+      border-radius: 20px;
+      background: rgba(10, 12, 20, 0.56);
+      border: 1.5px solid rgba(251, 191, 36, 0.52);
+    }
+    #harsiddhi-rank {
+      min-width: 68px;
+      height: 68px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FBBF24, #B45309);
+      color: #090D16;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #harsiddhi-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #harsiddhi-name {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #FFFDF7;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+    }
+    #harsiddhi-sub {
+      font-size: 28px;
+      font-weight: 600;
+      color: #FDE68A;
+    }
+  </style>
+  <div id="root" data-composition-id="harsiddhi" data-width="1080" data-height="1920">
+    <video id="harsiddhi-plate" class="clip" src="assets/plates/shot_05_harsiddhi.mp4" muted playsinline data-start="0" data-duration="7.714"></video>
+    <div id="harsiddhi-vignette" data-layout-ignore="true"></div>
+    <div id="harsiddhi-pill" class="clip" data-start="0.08" data-duration="7.574">
+      <div id="harsiddhi-rank">#૩</div>
+      <div id="harsiddhi-meta">
+        <div id="harsiddhi-name">કોયલા ડુંગર • મા હરસિદ્ધિ</div>
+        <div id="harsiddhi-sub">પોરબંદર દરિયાકાંઠાનું ધામ</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#harsiddhi-pill", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.08)
+      .to("#harsiddhi-pill", { opacity: 0, duration: 0.22, ease: "power2.in" }, 7.434);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["harsiddhi"] = tl;
+  </script>
+</template>

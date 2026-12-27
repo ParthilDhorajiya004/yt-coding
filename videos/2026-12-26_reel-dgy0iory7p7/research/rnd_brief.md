@@ -1,0 +1,20 @@
+# Rule 1 — Reference Video Analysis (`https://www.instagram.com/reel/Dgy0ioRy7p7/`)
+
+*(Analyzed locally from `reference_source.mp4` via `analyze_reference.py` and `study_reference.py`: `720x1280`, `30 fps`, `79.77s`, `2,393` frames, `34` detected cuts, `-14.1 LUFS` / `LRA 1.6 LU` / `-1.8 dBTP`.)*
+
+## Shot-by-Shot Teardown (Camera, Lens, Lighting, Colour, Pacing, Sound)
+
+| Ref Shot | Timing | Subject & Layout | Camera & Virtual Lens | Lighting & Colour | Pacing & Transition | Sound & Voice |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `01` Hook Map | `0.00–4.43s` | Full Gujarat map + 10 pins + top bold title + `"છેલ્લું રહસ્ય સૌથી ખાસ"` red CTA pill | High oblique 2.5D top-down (~`35mm` rectilinear) pulsing gently toward end | Flat cream background (`#E2D7BE`), amber-orange state fill (`#F0A038`), blue wave stripes | Holds 4s, **accelerates into cut** (`4.43s`) with crisp `0.10s` brightness flash | Gujarati narration `"ગુજરાતના ૧૦ માતાજીના ધામ..."` + light rhythmic pulse |
+| `03` Mystery Teaser | `4.53–7.37s` | Silhouetted night hill temple `#1 ?` teaser (`t_002` dark hills + warm yellow moon) | High tilted aerial (~`30mm`), gentle slow drift -> push-in at end | Dark green-black faceted low-poly terrain, bright flat moon disc (`bright 0.38`) | `2.83s` curiosity hold; `0.10s` flash cut at `7.37s` | `"છેલ્લું રહસ્ય સાંભળીને રૂંવાડાં ઊભાં થઈ જશે"` |
+| `06–28` Ranked Shrines (`#10`->`#2`) | `7.57–63.80s` (`~4.2–7.1s` each) | Sequential countdown temples (`#10 Unjha` .. `#2 Harsiddhi`) on flat green ground with static top-right Gujarat mini-map | Elevated 3/4 isometric/drone (~`35–45mm`, ~`30–40°` pitch down), slow yaw orbit around spire (`near still` to `steady`) | Flat ambient daylight (`bright 0.66–0.72`), solid `#77B334` grass ground, harsh specular highlights on untextured white/cream temples (`col 0.25–0.41`) | Every shot opens via `0.10–0.23s` **white flash transition** (`bright 0.85–0.93` spike on `timeline.png`) followed by steady ~`5s` orbit | Continuous warm Gujarati narrator calling out location + 1 secret per shrine |
+| `30–32` `#1` Reveal (`Chotila`) | `64.00–73.73s` | Hill staircase night reveal (`t_014`) with full moon, stars, and red canopy stairs | High front 3/4 wide (~`35mm`) slowly panning upward along steps (`bright 0.39`) | Dusk/night gradient background (`#1A2633` -> `#475A44`) with 2D moon & white dot stars | Longer `9.73s` climax hold with bright `0.17s` flash into outro | Climax narration + suspense underscore |
+| `33–35` Outro CTA | `74.00–79.77s` | Full Gujarat map + *"તમારી કુળદેવી કઈ?"* + red/green stacked buttons | Wide static orthographic-like map (`starts fast, eases out` from transition) | Matches Hook palette (`bright 0.65`, cream sky + orange state) for seamless visual loop tone | `5.77s` interactive engagement hold (`comment` + `share`) | Engaging Gujarati sign-off + music tail |
+
+## How Our 3D Cycles Build Elevates Beyond This Reference
+1. **Replace Flat Low-Poly Green Planes**: Model real regional terrain ridges, sculpted sandstone cliff bases, stepped courtyard *ghats*, coastal water waves, and true Maru-Gurjara architectural tiers using **Poly Haven CC0 PBR materials** with dirt/wear in crevices and physical sun/HDRI bounces in **Cycles**.
+2. **Replace Disconnected 2D Map Box**: Open and bridge via our **Blender 3D GeoJSON Gujarat Terrain** (amber-stone relief state bordered realistically by muted India/neighbor landmasses and deep Arabian Sea).
+3. **Dynamic Cinematic Cameras (Varied Lenses + Motion)**: Vary focal length intentionally (`24mm` dramatic low-angle arch & cliff grandeur, `35mm` aerial courtyard crane, `50mm` sculpted *mandapa* dolly, `85mm` telephoto spire/dhwaja & sanctum *Yantra* closeup with physical shallow DOF).
+4. **Atmospheric Realism**: Add golden/dusk Poly Haven HDRI skies (`Pure Skies`), volumetric dust/coastal mist/incense haze, warm flickering *diya* & *deepmala* point lights, and wind-rippled temple *dhwaja* flags.
+5. **Tighter Storytelling Pacing**: Condense into ~`45–48s` high-retention narrative (`6` deeply detailed, photoreal 3D hero shrines) while preserving crisp flash/whip-motion energy between cuts.

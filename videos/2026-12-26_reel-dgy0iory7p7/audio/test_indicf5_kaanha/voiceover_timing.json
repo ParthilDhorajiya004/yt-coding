@@ -1,0 +1,16 @@
+{
+  "total_duration_sec": 4.299,
+  "sample_rate": 24000,
+  "master_wav": "voiceover.wav",
+  "lines": [
+    {
+      "id": "test_line_01",
+      "text": "ગુજરાતનાં છ એવાં શક્તિધામ, જ્યાં આજે પણ એક અદભુત રહસ્ય જીવંત છે!",
+      "start_sec": 0.0,
+      "end_sec": 4.299,
+      "spoken_duration_sec": 4.299,
+      "pause_after_sec": 0.0,
+      "wav": "vo_lines\\test_line_01.wav"
+    }
+  ]
+}

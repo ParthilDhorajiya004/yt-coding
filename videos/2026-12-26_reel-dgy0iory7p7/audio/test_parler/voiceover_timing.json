@@ -1,0 +1,16 @@
+{
+  "total_duration_sec": 9.764,
+  "sample_rate": 44100,
+  "master_wav": "voiceover.wav",
+  "lines": [
+    {
+      "id": "test_line_01",
+      "text": "ગુજરાતના છ પવિત્ર શક્તિધામ, અને દરેક ધામ પાછળ છુપાયેલું એક અદભુત રહસ્ય.",
+      "start_sec": 0.0,
+      "end_sec": 9.764,
+      "spoken_duration_sec": 9.764,
+      "pause_after_sec": 0.0,
+      "wav": "vo_lines\\test_line_01.wav"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "info",
+        "message": "This HTML file has 17 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\rudy youtube\\yt coding\\videos\\2026-12-26_reel-dgy0iory7p7\\shots\\hf\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 10
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 57.055,
+    "samples": [
+      3.17,
+      9.509,
+      15.849,
+      22.188,
+      28.528,
+      34.867,
+      41.206,
+      47.546,
+      53.885,
+      57.022
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 163,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.17,
+      15.849,
+      28.528,
+      41.206,
+      53.885
+    ],
+    "checked": 30,
+    "passed": 30
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"મા આશાપુરા ધામ\" renders at 24 px for 8.24 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "મા આશાપુરા ધામ",
+        "selector": "#madh-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/madh.html",
+        "bbox": {
+          "x": 201.94,
+          "y": 344.75,
+          "width": 155.67,
+          "height": 32
+        },
+        "time": 4.245,
+        "times": [
+          4.245
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 8.24,
+        "elements": [
+          {
+            "selector": "#madh-sub",
+            "text": "મા આશાપુરા ધામ",
+            "fontPx": 24,
+            "time": 4.245,
+            "seconds": 8.24
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"૧૫૯ ફૂટ ઊંચું મહામેરુ પ્રસાદ\" renders at 24 px for 7.87 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "૧૫૯ ફૂટ ઊંચું મહામેરુ પ્રસાદ",
+        "selector": "#khodal-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/khodal.html",
+        "bbox": {
+          "x": 210.87,
+          "y": 344.75,
+          "width": 247.36,
+          "height": 32
+        },
+        "time": 12.734,
+        "times": [
+          12.734
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 7.866,
+        "elements": [
+          {
+            "selector": "#khodal-sub",
+            "text": "૧૫૯ ફૂટ ઊંચું મહામેરુ પ્રસાદ",
+            "fontPx": 24,
+            "time": 12.734,
+            "seconds": 7.866
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"૧૭૮૩થી ત્રણ મંદિર • બાલા યંત્ર\" renders at 24 px for 7.99 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "૧૭૮૩થી ત્રણ મંદિર • બાલા યંત્ર",
+        "selector": "#bahuchar-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bahuchar.html",
+        "bbox": {
+          "x": 210.67,
+          "y": 344.75,
+          "width": 275.39,
+          "height": 32
+        },
+        "time": 20.849,
+        "times": [
+          20.849
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 7.991,
+        "elements": [
+          {
+            "selector": "#bahuchar-sub",
+            "text": "૧૭૮૩થી ત્રણ મંદિર • બાલા યંત્ર",
+            "fontPx": 24,
+            "time": 20.849,
+            "seconds": 7.991
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"પોરબંદર દરિયાકાંઠાનું ધામ\" renders at 24 px for 7.49 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "પોરબંદર દરિયાકાંઠાનું ધામ",
+        "selector": "#harsiddhi-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/harsiddhi.html",
+        "bbox": {
+          "x": 208.14,
+          "y": 382.5,
+          "width": 227.59,
+          "height": 32
+        },
+        "time": 29.089,
+        "times": [
+          29.089
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 7.491,
+        "elements": [
+          {
+            "selector": "#harsiddhi-sub",
+            "text": "પોરબંદર દરિયાકાંઠાનું ધામ",
+            "fontPx": 24,
+            "time": 29.089,
+            "seconds": 7.491
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"મા મહાકાળી શક્તિપીઠ\" renders at 24 px for 7.87 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "મા મહાકાળી શક્તિપીઠ",
+        "selector": "#pavagadh-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/pavagadh.html",
+        "bbox": {
+          "x": 207.61,
+          "y": 382.5,
+          "width": 201.31,
+          "height": 32
+        },
+        "time": 36.83,
+        "times": [
+          36.83
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 7.865,
+        "elements": [
+          {
+            "selector": "#pavagadh-sub",
+            "text": "મા મહાકાળી શક્તિપીઠ",
+            "fontPx": 24,
+            "time": 36.83,
+            "seconds": 7.865
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"૩૫૮ સુવર્ણ કળશ\" renders at 24 px for 7.87 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "૩૫૮ સુવર્ણ કળશ",
+        "selector": "#ambaji-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ambaji.html",
+        "bbox": {
+          "x": 206.1,
+          "y": 344.75,
+          "width": 154.83,
+          "height": 32
+        },
+        "time": 44.945,
+        "times": [
+          44.945
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 7.865,
+        "elements": [
+          {
+            "selector": "#ambaji-sub",
+            "text": "૩૫૮ સુવર્ણ કળશ",
+            "fontPx": 24,
+            "time": 44.945,
+            "seconds": 7.865
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"જય માતાજી\" renders at 26 px for 3.99 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "જય માતાજી",
+        "selector": "#outro-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 164.71,
+          "y": 332.02,
+          "width": 123.33,
+          "height": 33.44
+        },
+        "time": 53.06,
+        "times": [
+          53.06
+        ],
+        "fontPx": 25.58,
+        "floorPx": 28,
+        "seconds": 3.995,
+        "elements": [
+          {
+            "selector": "#outro-badge",
+            "text": "જય માતાજી",
+            "fontPx": 25.58,
+            "time": 53.06,
+            "seconds": 3.995
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 457
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

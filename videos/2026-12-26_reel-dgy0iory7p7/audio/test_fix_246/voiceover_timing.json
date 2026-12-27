@@ -1,0 +1,34 @@
+{
+  "total_duration_sec": 24.836,
+  "sample_rate": 24000,
+  "master_wav": "voiceover.wav",
+  "lines": [
+    {
+      "id": "02_madh",
+      "text": "નંબર ૬, કચ્છનું માતાનો મઢ... ૧૮૧૯ અને ૨૦૦૧ના ભયાનક ભૂકંપ પછી પણ, મા આશાપુરાનું આ ધામ અડગ ઊભું રહ્યું!",
+      "start_sec": 0.0,
+      "end_sec": 8.231,
+      "spoken_duration_sec": 8.231,
+      "pause_after_sec": 0.18,
+      "wav": "vo_lines\\02_madh.wav"
+    },
+    {
+      "id": "04_bahuchar",
+      "text": "નંબર ૪, બહુચરાજી ધામ... ૧૭૮૩માં બંધાયેલા આ પવિત્ર પરિસરમાં ત્રણ મંદિર અને સ્ફટિક બાલા યંત્રનાં દર્શન થાય છે!",
+      "start_sec": 8.411,
+      "end_sec": 16.517,
+      "spoken_duration_sec": 8.106,
+      "pause_after_sec": 0.18,
+      "wav": "vo_lines\\04_bahuchar.wav"
+    },
+    {
+      "id": "06_pavagadh",
+      "text": "નંબર ૨, પાવાગઢ મહાકાળી... ૨,૩૭૪ પગથિયાં ઉપર, ૨૦૨૨માં લગભગ ૫૦૦ વર્ષ પછી ફરી ધજા લહેરાઈ!",
+      "start_sec": 16.697,
+      "end_sec": 24.656,
+      "spoken_duration_sec": 7.958,
+      "pause_after_sec": 0.18,
+      "wav": "vo_lines\\06_pavagadh.wav"
+    }
+  ]
+}
