@@ -5,16 +5,16 @@
   "fps": 12,
   "shots": [
     {
-      "id": "06_pavagadh",
-      "seconds": 8.138,
-      "frames": 98,
-      "elapsed_sec": 416.63,
-      "sec_per_frame": 4.25,
-      "estimated_shot_sec": 416.6
+      "id": "07_ambaji",
+      "seconds": 8.112,
+      "frames": 97,
+      "elapsed_sec": 688.05,
+      "sec_per_frame": 7.09,
+      "estimated_shot_sec": 688.1
     }
   ],
-  "total_frames": 98,
-  "total_elapsed_sec": 416.63,
-  "estimated_full_render_sec": 416.6,
-  "estimated_full_render_min": 6.94
+  "total_frames": 97,
+  "total_elapsed_sec": 688.05,
+  "estimated_full_render_sec": 688.1,
+  "estimated_full_render_min": 11.47
 }
